@@ -1,0 +1,19 @@
+{
+  "model_name": "Extra Trees",
+  "model_version": "1.0.0",
+  "dataset_name": "CICMalDroid 2020",
+  "total_dataset_samples": 11598,
+  "training_samples": 8118,
+  "validation_samples": 1740,
+  "test_samples": 1740,
+  "total_raw_features": 50620,
+  "selected_feature_count": 200,
+  "feature_selection_method": "ANOVA F-Statistic on Variance-Filtered Informative Static Features",
+  "decision_threshold": 0.5,
+  "brier_score": 0.0236,
+  "training_date": "2026-09-21 17:55:55",
+  "random_seed": 42,
+  "cv_strategy": "5-Fold Stratified K-Fold",
+  "python_version": "3.11.6",
+  "platform": "Windows-10-10.0.26200-SP0"
+}

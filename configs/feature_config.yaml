@@ -1,0 +1,24 @@
+# Feature Extraction & Schema Contract Configuration
+contract:
+  version: "1.0.0"
+  target_format: "Androguard Static Analysis"
+  fill_missing: 0.0
+  dtype: "float32"
+
+categories:
+  permissions:
+    prefix: "android.permission."
+    type: "binary"
+  intent_actions:
+    prefix: "android.intent.action."
+    type: "binary"
+  metadata:
+    numerical_features:
+      - "num_activities"
+      - "num_permissions"
+      - "num_services"
+      - "num_receivers"
+      - "num_providers"
+      - "version_code"
+  dalvik_calls:
+    type: "count"

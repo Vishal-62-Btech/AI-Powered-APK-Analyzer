@@ -1,0 +1,102 @@
+{
+  "dataset_name": "CICMalDroid 2020",
+  "total_samples": 11598,
+  "class_mapping": {
+    "1": "Adware",
+    "2": "Banking Malware",
+    "3": "SMS Malware",
+    "4": "Riskware",
+    "5": "Benign"
+  },
+  "binary_mapping": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 0
+  },
+  "files": [
+    {
+      "filename": "syscall_unique.csv",
+      "description": "List of 139 unique Linux system calls recorded during dynamic profiling.",
+      "size_bytes": 1292,
+      "size_mb": 0.0,
+      "num_rows": 138,
+      "num_cols": 1,
+      "has_label": false,
+      "header_sample": [
+        "__arm_nr_cacheflush"
+      ]
+    },
+    {
+      "filename": "feature_vectors_syscalls_frequency_5_Cat.csv",
+      "description": "Dynamic system-call frequency feature vectors with multi-class ground truth labels (139 syscalls + Class).",
+      "size_bytes": 14626377,
+      "size_mb": 13.95,
+      "num_rows": 11598,
+      "num_cols": 140,
+      "has_label": true,
+      "header_sample": [
+        "__arm_nr_cacheflush",
+        "__arm_nr_set_tls",
+        "_llseek",
+        "_newselect",
+        "accept",
+        "access",
+        "bind",
+        "brk",
+        "capset",
+        "chdir"
+      ]
+    },
+    {
+      "filename": "feature_vectors_syscallsbinders_frequency_5_Cat.csv",
+      "description": "Comprehensive dynamic feature vectors (139 system calls + IPC binder calls and behavioral metrics + Class).",
+      "size_bytes": 11701483,
+      "size_mb": 11.16,
+      "num_rows": 11598,
+      "num_cols": 471,
+      "has_label": true,
+      "header_sample": [
+        "ACCESS_PERSONAL_INFO___",
+        "ALTER_PHONE_STATE___",
+        "ANTI_DEBUG_____",
+        "CREATE_FOLDER_____",
+        "CREATE_PROCESS`_____",
+        "CREATE_THREAD_____",
+        "DEVICE_ACCESS_____",
+        "EXECUTE_____",
+        "FS_ACCESS____",
+        "FS_ACCESS()____"
+      ]
+    },
+    {
+      "filename": "feature_vectors_static.csv",
+      "description": "Static APK feature vectors extracted from APK structure, manifest, and bytecode (permissions, intents, actions, metadata, Dalvik calls).",
+      "size_bytes": 595821499,
+      "size_mb": 568.22,
+      "num_rows": 11598,
+      "num_cols": 50621,
+      "has_label": false,
+      "header_sample": [
+        "",
+        "' a:targetActivity+AD0-'com.mplus.lib.ui.main.MainActivity' tools:targetApi+AD0-'25'+AD4AXA-n            +ADw-intent+AC0-filter+AD4AXA-n                +ADw-action a:name+AD0-'android.intent.action.MAIN'/+AD4AXA-n                +ADw-category a:name+AD0-'android.intent.category.LAUNCHER'/+AD4AXA-n            +ADw-/intent+AC0-filter+AD4AXA-n        +ADw-/activity+AC0-alias+AD4AXA-n",
+        "Can't find launcher app through android.intent.category.HOME category and android.intent.action.MAIN action",
+        "+ACI-More than one BroadcastReceiver that handles android.intent.action.MEDIA+AF8-BUTTON was found",
+        "Please replace '+AFw-xe3+AFw-x80+AFw-x90+AFw-xe5+AFw-xba+AFw-x94+AFw-xe7+AFw-x94+AFw-xa8+AFw-xe5+AFw-x8c+AFw-x85+AFw-xe5+AFw-x90+AFw-x8d+AFw-xe3+AFw-x80+AFw-x91.intent.action.COCKROACH' with application's packageName for UmengService in AndroidManifest+ACE-",
+        "Please replace '+AFw-xe3+AFw-x80+AFw-x90+AFw-xe5+AFw-xba+AFw-x94+AFw-xe7+AFw-x94+AFw-xa8+AFw-xe5+AFw-x8c+AFw-x85+AFw-xe5+AFw-x90+AFw-x8d+AFw-xe3+AFw-x80+AFw-x91.intent.action.COMMAND' with application's packageName for RegistrationReceiver in AndroidManifest+ACE-",
+        "Please replace '+AFw-xe3+AFw-x80+AFw-x90+AFw-xe5+AFw-xba+AFw-x94+AFw-xe7+AFw-x94+AFw-xa8+AFw-xe5+AFw-x8c+AFw-x85+AFw-xe5+AFw-x90+AFw-x8d+AFw-xe3+AFw-x80+AFw-x91.intent.action.START' with application's packageName for UmengService in AndroidManifest+ACE-",
+        "+ACI-To prevent external tampering to your app's notifications",
+        "+ACI-'                +ADw-action android:name+AD0AIgAi-android.intent.action.ANY+AF8-DATA+AF8-STATE+ACIAIg- /+AD4AXA-n            +ADw-/intent+AC0-filter+AD4AXA-n'+ACI-",
+        "+ACI-'                +ADw-action android:name+AD0AIgAi-android.intent.action.BOOT+AF8-COMPLETED+ACIAIg- /+AD4AXA-n                +ADw-action android:name+AD0AIgAi-android.net.conn.CONNECTIVITY+AF8-CHANGE+ACIAIg- /+AD4AXA-n'+ACI-"
+      ]
+    }
+  ],
+  "features_summary": {
+    "dynamic_syscalls_count": 139,
+    "dynamic_binders_count": 331,
+    "static_raw_count": 50620,
+    "static_zero_variance_count": 18953,
+    "static_informative_count": 31668
+  }
+}

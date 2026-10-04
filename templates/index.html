@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APKDefender | Android APK Security Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hero-bg: #070b14;
+      --hero-card-bg: #0f172a;
+      --lime: #c6f243;
+      --lime-hover: #b4e030;
+      --lime-glow: rgba(198, 242, 67, 0.25);
+      --text-dark: #0f172a;
+      --text-muted: #94a3b8;
+      --text-light: #f8fafc;
+      --border-dark: rgba(255, 255, 255, 0.08);
+      --card-white: #ffffff;
+      --danger: #ef4444;
+      --danger-glow: rgba(239, 68, 68, 0.2);
+      --success: #10b981;
+      --success-glow: rgba(16, 185, 129, 0.2);
+      --warning: #f59e0b;
+      --info: #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       HERO SECTION (DARK)
+       ========================================= */
+    .hero-wrapper {
+      background: radial-gradient(circle at 80% 20%, #172554 0%, #070b14 60%, #030712 100%);
+      color: var(--text-light);
+      padding-bottom: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-wrapper::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(198, 242, 67, 0.08) 0%, transparent 70%);
+      top: -100px;
+      right: 10%;
+      pointer-events: none;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .logo span.dot {
+      width: 9px;
+      height: 9px;
+      background: var(--lime);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .logo span.sub {
+      color: var(--lime);
+    }
+
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-dark);
+      border-radius: 9999px;
+      padding: 0.4rem 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.45rem 1.1rem;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-contact {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 0.55rem 1.4rem;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-contact:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    /* Hero Main Grid */
+    .hero-main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .tag-welcome {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 1.25rem;
+    }
+    .tag-welcome .circle-green {
+      width: 8px;
+      height: 8px;
+      background: var(--lime);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--lime);
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      line-height: 1.65;
+      margin-bottom: 2.25rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 20px var(--lime-glow);
+      text-decoration: none;
+    }
+    .btn-lime:hover {
+      background: var(--lime-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(198, 242, 67, 0.4);
+    }
+    .btn-lime .arrow-circle {
+      width: 26px;
+      height: 26px;
+      background: #0b0f19;
+      color: var(--lime);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .btn-play-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-play {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: all 0.2s;
+    }
+    .btn-play-wrap:hover .btn-play {
+      background: var(--lime);
+      color: #0b0f19;
+      border-color: var(--lime);
+    }
+
+    /* Social Proof Stack */
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .rating-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .rating-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .rating-stars {
+      color: #fbbf24;
+      font-size: 0.85rem;
+    }
+    .rating-label {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .avatars-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .avatar-stack {
+      display: flex;
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #070b14;
+      margin-left: -10px;
+      object-fit: cover;
+      background: #334155;
+    }
+    .avatar:first-child { margin-left: 0; }
+    .avatar-plus {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: #0b0f19;
+      border: 2px solid #070b14;
+      margin-left: -10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       HERO RIGHT: PHONE / SCANNER MOCKUP
+       ========================================= */
+    .mockup-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-mockup {
+      width: 340px;
+      background: #0f172a;
+      border: 6px solid #1e293b;
+      border-radius: 42px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(59, 130, 246, 0.15);
+      padding: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-mockup::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 18px;
+      background: #1e293b;
+      border-radius: 10px;
+      z-index: 10;
+    }
+
+    .phone-screen {
+      background: #ffffff;
+      border-radius: 30px;
+      padding: 1.75rem 1.25rem;
+      color: #0f172a;
+      min-height: 480px;
+      position: relative;
+    }
+
+    .phone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .phone-chip {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+    }
+
+    /* Drop Zone inside Phone */
+    .phone-dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 20px;
+      padding: 2.25rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.25s ease;
+      margin-bottom: 1.25rem;
+    }
+    .phone-dropzone:hover, .phone-dropzone.dragover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .phone-dropzone svg {
+      width: 44px;
+      height: 44px;
+      color: #2563eb;
+      margin-bottom: 0.75rem;
+    }
+
+    .phone-dropzone h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: #1e293b;
+    }
+    .phone-dropzone p {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .phone-btn {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.65rem 1.25rem;
+      border-radius: 9999px;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 0.85rem;
+      transition: all 0.2s;
+    }
+    .phone-btn:hover { background: #1e293b; }
+
+    /* Floating Accents on Mockup */
+    .floating-badge {
+      position: absolute;
+      background: var(--lime);
+      color: #0b0f19;
+      padding: 0.85rem 1.2rem;
+      border-radius: 18px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      bottom: 20px;
+      right: -25px;
+      z-index: 5;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+    .floating-badge span {
+      font-size: 1.5rem;
+      display: block;
+    }
+
+    /* =========================================
+       HERO BOTTOM CARDS (HORIZONTAL)
+       ========================================= */
+    .hero-cards-grid {
+      max-width: 1240px;
+      margin: 2rem auto 0;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 1.5rem;
+      transition: all 0.25s ease;
+    }
+    .hero-card:hover {
+      border-color: rgba(198, 242, 67, 0.4);
+      transform: translateY(-3px);
+    }
+    .hero-card.highlight {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+    .card-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(198, 242, 67, 0.15);
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.15rem;
+    }
+    .hero-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+    .hero-card p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       ABOUT & STATS SECTION (WHITE)
+       ========================================= */
+    .content-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+    }
+
+    /* =========================================
+       SECURITY ANALYSIS DASHBOARD
+       ========================================= */
+    #resultsView {
+      display: none;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+      margin-top: 2rem;
+    }
+
+    .verdict-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.75rem 2rem;
+      border-radius: 20px;
+      margin-bottom: 2rem;
+    }
+    .verdict-banner.malicious {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+    .verdict-banner.caution {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+    .verdict-banner.benign {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+
+    .verdict-badge-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .text-malicious { color: var(--danger); }
+    .text-caution { color: var(--warning); }
+    .text-benign { color: var(--success); }
+
+    .risk-score-display {
+      font-size: 2.5rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Dashboard Navigation Tabs */
+    .dashboard-tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE/Edge */
+      -webkit-overflow-scrolling: touch;
+    }
+    .dashboard-tabs::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #64748b;
+      padding: 0.75rem 1.15rem;
+      border-radius: 10px 10px 0 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      position: relative;
+    }
+    .tab-btn:hover {
+      color: #0f172a;
+      background: #f1f5f9;
+    }
+    .tab-btn.active {
+      color: #0f172a;
+      background: #f1f5f9;
+      border-bottom: 3px solid #0f172a;
+      font-weight: 800;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Security Overview Grid */
+    .sec-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .sec-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.25rem;
+      position: relative;
+    }
+    .sec-card .sc-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+    }
+    .sec-card .sc-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .sec-card .sc-sub {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 0.25rem;
+    }
+
+    .res-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .res-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+    .res-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+    }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-label { color: #64748b; }
+    .meta-value { font-weight: 600; font-family: 'JetBrains Mono', monospace; color: #0f172a; word-break: break-all; }
+
+    /* Level 1 User-Friendly SHAP Factors */
+    .user-factor-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+      transition: all 0.2s;
+    }
+    .user-factor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+    .user-factor-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .user-factor-desc {
+      font-size: 0.82rem;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    /* Technical Collapsible */
+    .tech-collapsible-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #2563eb;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+    .tech-collapsible-btn:hover { text-decoration: underline; }
+
+    .tech-details-box {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    /* Permission Analysis Styles */
+    .perm-counters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .perm-counter-card {
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid;
+    }
+    .p-crit { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .p-high { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+    .p-med { background: #fefce8; border-color: #fef08a; color: #a16207; }
+    .p-low { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+    .p-cnt-title { font-size: 0.75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
+    .p-cnt-num { font-size: 2rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 0.2rem 0; }
+    .p-cnt-sub { font-size: 0.75rem; opacity: 0.85; }
+
+    .dist-bar-wrap {
+      background: #e2e8f0;
+      height: 14px;
+      border-radius: 9999px;
+      display: flex;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .dist-seg { height: 100%; transition: width 0.3s ease; }
+    .dist-seg.crit { background: #ef4444; }
+    .dist-seg.high { background: #f97316; }
+    .dist-seg.med { background: #eab308; }
+    .dist-seg.low { background: #10b981; }
+
+    .suspicious-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .suspicious-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Table Controls */
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .filter-pills { display: flex; gap: 0.35rem; }
+    .fpill {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .fpill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .search-input { padding: 0.45rem 1rem; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.85rem; width: 240px; }
+
+    .perm-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .perm-table th { background: #f8fafc; text-align: left; padding: 0.75rem; border-bottom: 2px solid #e2e8f0; color: #475569; font-weight: 700; }
+    .perm-table td { padding: 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .perm-table tr.clickable:hover { background: #f8fafc; cursor: pointer; }
+    .perm-badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 800; }
+    .badge-crit { background: #fee2e2; color: #ef4444; }
+    .badge-high { background: #ffedd5; color: #ea580c; }
+    .badge-med { background: #fef9c3; color: #ca8a04; }
+    .badge-low { background: #dcfce7; color: #16a34a; }
+
+    .perm-expand-content {
+      background: #f8fafc;
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+      border-left: 3px solid #3b82f6;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .callout-distinction {
+      background: #f8fafc;
+      border-left: 4px solid #0f172a;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .report-actions-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+    .btn-download-pdf {
+      background: #ef4444;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-download-pdf:hover { background: #dc2626; }
+
+    .btn-download-html {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-download-html:hover { background: #1e293b; }
+
+    /* In-App Modal */
+    .modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+    .modal-dialog {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 580px;
+      width: 100%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      animation: modalFadeIn 0.25s ease-out;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-header {
+      padding: 1.5rem 1.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .modal-close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: #64748b;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+    }
+    .modal-close-btn:hover { color: #0f172a; background: #f1f5f9; }
+    .modal-body {
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .modal-step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .modal-step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: var(--lime);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .modal-step-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.2rem;
+    }
+    .modal-step-desc {
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .modal-footer {
+      padding: 1rem 1.75rem 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Error Toast / Inline Component */
+    .error-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    /* Security At A Glance & Education Sections */
+    .glance-section {
+      max-width: 1240px;
+      margin: 3.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .sec-section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .glance-card {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 1.35rem;
+      transition: all 0.2s;
+    }
+    .glance-card:hover {
+      border-color: rgba(198, 242, 67, 0.4);
+      transform: translateY(-2px);
+    }
+    .glance-card .gc-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .glance-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+    .glance-card p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    /* Education Checklist */
+    .edu-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .edu-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .edu-check {
+      color: var(--lime);
+      font-weight: 800;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* Subtle Disclaimer */
+    .subtle-disclaimer {
+      font-size: 0.82rem;
+      color: #64748b;
+      line-height: 1.6;
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Pipeline Section */
+    .pipeline-wrapper {
+      background: #ffffff;
+      padding: 4.5rem 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .pipeline-container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .pipeline-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+    }
+    .pipeline-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+    .pipeline-subtitle {
+      font-size: 0.95rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .pipeline-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.4rem;
+      position: relative;
+      transition: all 0.2s;
+    }
+    .pipeline-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      transform: translateY(-2px);
+    }
+    .pipeline-num {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #2563eb;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.35rem;
+    }
+    .pipeline-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+    .pipeline-card p {
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    /* About AI Section */
+    .about-wrapper {
+      background: #f8fafc;
+      padding: 4.5rem 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .about-container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .about-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+    }
+    .about-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+    .about-subtitle {
+      font-size: 0.95rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    .about-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .about-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .about-card h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+    }
+    .about-card p {
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+    .about-list {
+      padding-left: 1.25rem;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 960px) {
+      .hero-main { grid-template-columns: 1fr; }
+      .hero-cards-grid { grid-template-columns: 1fr; }
+      .sec-cards-grid { grid-template-columns: 1fr 1fr; }
+      .perm-counters-grid { grid-template-columns: 1fr 1fr; }
+      .res-grid-2 { grid-template-columns: 1fr; }
+      .glance-grid { grid-template-columns: 1fr 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .pipeline-grid { grid-template-columns: 1fr; }
+      .about-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       HERO SECTION (DARK)
+       ========================================= -->
+  <div class="hero-wrapper">
+    <!-- Navbar -->
+    <nav class="nav-container">
+      <div class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="cursor: pointer;">
+        APK<span class="sub">Defender</span><span class="dot"></span>
+      </div>
+      <div class="nav-pill">
+        <a href="#hero" class="nav-link active" id="navLinkHome" onclick="navHome(event)">Home</a>
+        <a href="#aboutAI" class="nav-link" id="navLinkAbout" onclick="navAbout(event)">About AI</a>
+        <a href="#pipeline" class="nav-link" id="navLinkPipeline" onclick="navPipeline(event)">Pipeline</a>
+        <a href="#resultsSection" class="nav-link" id="navLinkDashboard" onclick="navDashboard(event)">Dashboard</a>
+      </div>
+      <button class="btn-contact" onclick="navUpload(event)">
+        Upload APK
+      </button>
+    </nav>
+
+    <!-- Main Hero -->
+    <div class="hero-main" id="hero">
+      <div class="hero-text-col">
+        <div class="tag-welcome">
+          <span class="circle-green"></span>
+          APKDefender Security Engine • Static APK Security Analysis
+        </div>
+        <h1 class="hero-title">
+          Know Before You Install
+        </h1>
+        <p class="hero-subtitle">
+          APKDefender analyzes Android APKs using static analysis, machine learning, permission analysis, and explainable AI to help you understand potential security risks.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-lime" onclick="document.getElementById('apkFileInput').click()">
+            Let's Scan APK
+            <span class="arrow-circle">➔</span>
+          </button>
+          <button class="btn-play-wrap" onclick="openHowItWorksModal()">
+            <span class="btn-play">▶</span>
+            How It Works
+          </button>
+        </div>
+
+        <!-- Social Proof -->
+        <div class="social-proof">
+          <div class="rating-box">
+            <div class="rating-num">98.78%</div>
+            <div>
+              <div class="rating-stars">★★★★★</div>
+              <div class="rating-label">Model Evaluation Recall (Validation Set)</div>
+            </div>
+          </div>
+          <div class="avatars-box">
+            <div class="avatar-stack">
+              <div class="avatar" style="background:#3b82f6;"></div>
+              <div class="avatar" style="background:#10b981;"></div>
+              <div class="avatar" style="background:#f59e0b;"></div>
+              <div class="avatar-plus">+</div>
+            </div>
+            <div style="font-size: 0.8rem; color: #94a3b8;">
+              <strong style="color: #fff;">11,598</strong> APKs Benchmarked
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Phone Mockup -->
+      <div class="mockup-container">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-header">
+              <span class="phone-chip">⚡ Live Scanner</span>
+              <span style="font-size: 0.75rem; color: #64748b; font-weight: 600;">v2.0</span>
+            </div>
+
+            <!-- Drag & Drop Zone inside Phone Mockup -->
+            <div class="phone-dropzone" id="phoneDropzone">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+              <h4>Drop your Android APK file here</h4>
+              <p>Supports any Android .apk file</p>
+              <button class="phone-btn" type="button" onclick="document.getElementById('apkFileInput').click()">
+                Choose File
+              </button>
+            </div>
+
+            <!-- Stepped Progress State inside Phone Mockup -->
+            <div id="phoneLoading" style="display: none; padding: 1.25rem 0.5rem;">
+              <div style="width: 32px; height: 32px; border: 3px solid #e2e8f0; border-top-color: #2563eb; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 0.75rem;"></div>
+              <h5 style="font-size: 0.92rem; font-weight: 700; text-align: center; margin-bottom: 0.75rem; color: #0f172a;">Analyzing APK...</h5>
+              <div style="font-size: 0.78rem; line-height: 1.8; color: #475569; padding-left: 0.5rem;">
+                <div id="pStepValidate" style="color: #10b981; font-weight: 600;">✓ APK validated</div>
+                <div id="pStepExtract" style="color: #2563eb; font-weight: 700;">● Extracting APK features</div>
+                <div id="pStepPerms" style="color: #94a3b8;">○ Analyzing permissions</div>
+                <div id="pStepML" style="color: #94a3b8;">○ Running ML analysis</div>
+                <div id="pStepReport" style="color: #94a3b8;">○ Preparing security report</div>
+              </div>
+            </div>
+
+            <!-- Mini Quick Result on Phone -->
+            <div id="phoneQuickResult" style="display: none; text-align: center; padding: 1rem 0;">
+              <div id="miniVerdictBadge" style="display: inline-block; padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 800; margin-bottom: 0.75rem;">
+                VERDICT
+              </div>
+              <div id="miniRiskNumber" style="font-size: 2.25rem; font-weight: 800; font-family: 'JetBrains Mono';">46%</div>
+              <div style="font-size: 0.75rem; color: #64748b; margin-bottom: 1rem;">Malware Likelihood</div>
+              <a href="#resultsSection" onclick="navDashboard(event)" style="font-size: 0.8rem; color: #2563eb; font-weight: 700; text-decoration: none;">View Full Dashboard ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Badge on Mockup -->
+        <div class="floating-badge">
+          <span>200</span>
+          Selected ML Features
+          <div style="font-size: 0.68rem; font-weight: 500; opacity: 0.85; margin-top: 2px;">From manifest & bytecode</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Bottom Cards (Horizontal) -->
+    <div class="hero-cards-grid" id="features">
+      <div class="hero-card highlight">
+        <div class="card-icon-circle">⚙️</div>
+        <h4>How Does It Work?</h4>
+        <p>Androguard parsing extracts manifest attributes and Dalvik bytecode to form an exact 200-feature vector matching the trained AI contract.</p>
+      </div>
+
+      <div class="hero-card">
+        <div class="card-icon-circle">🔑</div>
+        <h4>Permission Analysis</h4>
+        <p>Categorizes declared permissions into Critical, High, Medium, and Low risk with inferred intent and potential abuse vectors.</p>
+      </div>
+
+      <div class="hero-card">
+        <div class="card-icon-circle">🌲</div>
+        <h4>Extra Trees Core</h4>
+        <p>Evaluates likelihood of malware vs benign characteristics with 98.78% validation-set malware recall.</p>
+      </div>
+
+      <div class="hero-card">
+        <div class="card-icon-circle">📄</div>
+        <h4>Executive Reports</h4>
+        <p>Generates downloadable, print-ready PDF and standalone HTML security check reports on-demand.</p>
+      </div>
+    </div>
+
+    <!-- PART F, G, H: Security at a Glance & Education (Filling Homepage Space) -->
+    <div class="glance-section">
+      <div class="sec-section-title">
+        <span>🛡️</span> Security at a Glance
+      </div>
+      <div class="glance-grid">
+        <div class="glance-card">
+          <div class="gc-icon">🛡️</div>
+          <h4>Static Analysis</h4>
+          <p>Understand what an APK contains before installing it, without executing untrusted code.</p>
+        </div>
+        <div class="glance-card">
+          <div class="gc-icon">🔐</div>
+          <h4>Permission Check</h4>
+          <p>See which sensitive permissions the app requests and what capabilities they enable.</p>
+        </div>
+        <div class="glance-card">
+          <div class="gc-icon">🤖</div>
+          <h4>AI Analysis</h4>
+          <p>Get a machine-learning based security assessment powered by an Extra Trees ensemble.</p>
+        </div>
+        <div class="glance-card">
+          <div class="gc-icon">📄</div>
+          <h4>Clear Reports</h4>
+          <p>Download an easy-to-read security report formatted for both users and analysts.</p>
+        </div>
+      </div>
+
+      <!-- Before You Install an APK -->
+      <div class="edu-box">
+        <div style="font-size: 1.15rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 0.5rem;">
+          <span>💡</span> Before You Install an APK
+        </div>
+        <div class="edu-grid">
+          <div class="edu-item">
+            <span class="edu-check">✓</span>
+            <div><strong>Check where the APK came from:</strong> Only install packages from verified developer sources or official stores.</div>
+          </div>
+          <div class="edu-item">
+            <span class="edu-check">✓</span>
+            <div><strong>Be careful with unexpected messages:</strong> Never install APKs received through unsolicited SMS, WhatsApp, or email links.</div>
+          </div>
+          <div class="edu-item">
+            <span class="edu-check">✓</span>
+            <div><strong>Check requested permissions:</strong> Verify whether sensitive permissions (SMS, Camera, Contacts, Location) make sense for the app's functionality.</div>
+          </div>
+          <div class="edu-item">
+            <span class="edu-check">✓</span>
+            <div><strong>Don't assume safety simply because it installs:</strong> Malicious apps can install cleanly while requesting high-risk background privileges.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Disclaimer -->
+      <div class="subtle-disclaimer">
+        APKDefender uses static APK analysis and machine learning to identify potential security risks.<br/>
+        No automated security analysis can guarantee that an APK is completely safe.
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       PIPELINE SECTION (WHITE)
+       ========================================= -->
+  <div class="pipeline-wrapper" id="pipeline">
+    <div class="pipeline-container">
+      <div class="pipeline-header">
+        <h2 class="pipeline-title">How APKDefender Analyzes an APK</h2>
+        <p class="pipeline-subtitle">
+          A factually accurate 9-step static analysis workflow converting raw Android packages into calibrated threat intelligence.
+        </p>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="pipeline-card">
+          <div class="pipeline-num">01</div>
+          <h4>APK Upload</h4>
+          <p>User uploads or drops an Android APK package into the secure browser interface.</p>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="pipeline-num">02</div>
+          <h4>APK Validation</h4>
+          <p>Verifies ZIP archive integrity, ensures standard Android package formatting, and locates the manifest.</p>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="pipeline-num">03</div>
+          <h4>Static Feature Extraction</h4>
+          <p>Androguard decompiles AndroidManifest.xml and Dalvik bytecode safely without executing untrusted code.</p>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="pipeline-num">04</div>
+          <h4>Permission Analysis</h4>
+          <p>Evaluates declared permissions into Critical, High, Medium, and Low risk tiers with intent mapping.</p>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="pipeline-num">05</div>
+          <h4>Feature Processing</h4>
+          <p>Constructs the aligned 200-feature vector matching the trained machine learning contract schema.</p>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="pipeline-num">06</div>
+          <h4>Extra Trees Classification</h4>
+          <p>500-tree ensemble evaluates static feature interactions to estimate malware likelihood probability.</p>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="pipeline-num">07</div>
+          <h4>Risk & Security Analysis</h4>
+          <p>Distinguishes statistical ML probability from requested sensitive capabilities (Microphone, Camera, Location).</p>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="pipeline-num">08</div>
+          <h4>Explainable AI (SHAP)</h4>
+          <p>Translates local SHAP feature impacts into plain English cards with collapsible raw numeric telemetry.</p>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="pipeline-num">09</div>
+          <h4>Security Report</h4>
+          <p>Generates an executive, print-ready PDF and standalone HTML audit report with user summary on page 1.</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem; font-size: 0.82rem; color: #94a3b8;">
+        * Note: Dynamic sandbox execution, network traffic capture, and live telemetry are not performed during static analysis (Future Enhancement).
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       ABOUT AI SECTION
+       ========================================= -->
+  <div class="about-wrapper" id="aboutAI">
+    <div class="about-container">
+      <div class="about-header">
+        <h2 class="about-title">About APKDefender</h2>
+        <p class="about-subtitle">
+          Transparent, evidence-bound machine learning designed for everyday users and security researchers.
+        </p>
+      </div>
+
+      <div class="about-grid-2">
+        <div class="about-card">
+          <h4>What powers APKDefender?</h4>
+          <p>APKDefender integrates 7 core security pillars to provide accurate, multi-layered static assessments:</p>
+          <ul class="about-list">
+            <li><strong>Android static APK analysis:</strong> Androguard bytecode inspection.</li>
+            <li><strong>Extra Trees Classifier:</strong> 500-tree ensemble trained on CICMalDroid 2020.</li>
+            <li><strong>Permission risk analysis:</strong> Risk tiering and potential abuse mapping.</li>
+            <li><strong>SHAP explainability:</strong> Local feature contribution scoring.</li>
+            <li><strong>Security indicators:</strong> Component footprint and compound capability patterns.</li>
+            <li><strong>User-friendly explanation:</strong> 6-part plain English security assessment.</li>
+            <li><strong>Security report generation:</strong> Downloadable PDF and HTML audit reports.</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <h4>Extra Trees Classifier</h4>
+          <p>
+            APKDefender uses an Extra Trees Classifier to estimate whether an APK appears benign or malicious based on extracted static features.
+          </p>
+          <h5 style="font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-top: 1rem; margin-bottom: 0.4rem;">Why Extra Trees?</h5>
+          <p>
+            Multiple machine-learning algorithms were evaluated for this project (including Random Forest, Gradient Boosting, XGBoost, LightGBM, and CatBoost). 
+            Extra Trees performed best among the evaluated models based on metrics such as validation recall (98.78%) and F1-score (0.9846), while also providing fast inference (~0.04 ms) suitable for real-time web analysis.
+          </p>
+          <div style="background: #f1f5f9; border-radius: 10px; padding: 0.85rem 1rem; font-size: 0.82rem; color: #475569; margin-top: 1rem;">
+            <strong>Benchmark Provenance:</strong> Evaluated on 11,598 Android APKs from the CICMalDroid 2020 dataset (Canadian Institute for Cybersecurity).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-App "How It Works" Modal -->
+  <div id="howItWorksModal" class="modal-backdrop" style="display: none;" onclick="handleModalBackdropClick(event)">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 style="font-size: 1.2rem; font-weight: 800; color: #0f172a;">How APKDefender Works</h3>
+        <button class="modal-close-btn" onclick="closeHowItWorksModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-step">
+          <div class="modal-step-num">1</div>
+          <div>
+            <div class="modal-step-title">Upload your APK</div>
+            <p class="modal-step-desc">Choose the Android APK you want to analyze.</p>
+          </div>
+        </div>
+        <div class="modal-step">
+          <div class="modal-step-num">2</div>
+          <div>
+            <div class="modal-step-title">We inspect the APK</div>
+            <p class="modal-step-desc">APKDefender extracts relevant security information without directly executing the application.</p>
+          </div>
+        </div>
+        <div class="modal-step">
+          <div class="modal-step-num">3</div>
+          <div>
+            <div class="modal-step-title">AI analyzes the APK</div>
+            <p class="modal-step-desc">The trained Extra Trees model evaluates the extracted features.</p>
+          </div>
+        </div>
+        <div class="modal-step">
+          <div class="modal-step-num">4</div>
+          <div>
+            <div class="modal-step-title">We check sensitive capabilities</div>
+            <p class="modal-step-desc">Permissions and other available static security indicators are analyzed.</p>
+          </div>
+        </div>
+        <div class="modal-step">
+          <div class="modal-step-num">5</div>
+          <div>
+            <div class="modal-step-title">You get a simple result</div>
+            <p class="modal-step-desc">The system explains the findings in normal English and provides a downloadable security report.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-lime" style="padding: 0.6rem 1.4rem; font-size: 0.9rem;" onclick="closeHowItWorksModal()">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Input for file upload -->
+  <input type="file" id="apkFileInput" accept=".apk" style="display: none;">
+
+  <!-- =========================================
+       SECURITY ANALYSIS DASHBOARD (TABS)
+       ========================================= -->
+  <div class="content-section" id="resultsSection">
+    <!-- Inline Error Component -->
+    <div id="errorNotification" class="error-banner" style="display: none;">
+      <div style="font-size: 1.5rem;">⚠️</div>
+      <div style="flex: 1;">
+        <h5 style="font-size: 0.95rem; font-weight: 800; color: #b91c1c; margin-bottom: 0.2rem;">Something went wrong</h5>
+        <p id="errorMessageText" style="font-size: 0.85rem; color: #450a0a; margin: 0;">We couldn't analyze this APK. Please verify that the file is a valid Android APK and try again.</p>
+      </div>
+      <button class="btn-contact" style="color: #b91c1c; border-color: #fca5a5; padding: 0.35rem 0.85rem; font-size: 0.8rem;" onclick="dismissError()">Try Again</button>
+    </div>
+
+    <div id="resultsView">
+      
+      <!-- Top Verdict Banner -->
+      <div class="verdict-banner benign" id="verdictBanner">
+        <div>
+          <div class="verdict-badge-title" id="fullVerdictTitle">🟢 LOW CONCERN</div>
+          <div style="color: #64748b; font-size: 0.9rem; margin-top: 0.35rem;" id="fullVerdictSub">
+            Decision Threshold: 0.50 • Model: Extra Trees Classifier
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 0.82rem; color: #64748b; text-transform: uppercase; font-weight: 700;">Malware Likelihood</div>
+          <div class="risk-score-display" id="fullRiskScore">46%</div>
+          <div style="font-size: 0.78rem; color: #64748b; margin-top: 0.2rem;" id="fullConfidenceSub">Model Confidence: 54%</div>
+        </div>
+      </div>
+
+      <!-- Dynamic Needs Caution Explanation Box -->
+      <div id="cautionExplainerBox" style="display: none; background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem;">
+        <h4 style="font-size: 1.05rem; font-weight: 800; color: #92400e; margin-bottom: 0.4rem;">What does this mean?</h4>
+        <p style="font-size: 0.9rem; color: #78350f; line-height: 1.5; margin-bottom: 1rem;">
+          This APK was not classified as clearly malicious, but the analysis found some characteristics that deserve your attention.
+        </p>
+        <h5 style="font-size: 0.9rem; font-weight: 700; color: #92400e; margin-bottom: 0.4rem;">Why should I be careful?</h5>
+        <ul id="cautionReasonsList" style="padding-left: 1.25rem; font-size: 0.88rem; color: #78350f; line-height: 1.6;">
+        </ul>
+      </div>
+
+      <!-- 6 Main Tabs -->
+      <div class="dashboard-tabs">
+        <button class="tab-btn active" onclick="switchTab('tabOverview', this)">Overview</button>
+        <button class="tab-btn" onclick="switchTab('tabPermissions', this)">Permissions</button>
+        <button class="tab-btn" onclick="switchTab('tabMalware', this)">Malware & Security Analysis</button>
+        <button class="tab-btn" onclick="switchTab('tabIndicators', this)">Security Indicators</button>
+        <button class="tab-btn" onclick="switchTab('tabAIExplanation', this)">AI Explanation</button>
+        <button class="tab-btn" onclick="switchTab('tabReport', this)">Security Report</button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div id="tabOverview" class="tab-pane active">
+        <!-- 4 Key Security Overview Cards -->
+        <div class="sec-cards-grid">
+          <div class="sec-card">
+            <div class="sc-label">Malware Likelihood</div>
+            <div class="sc-value" id="cardMalwareLikelihood">0%</div>
+            <div class="sc-sub" id="cardVerdictLabel">Verdict: -</div>
+          </div>
+          <div class="sec-card">
+            <div class="sc-label">Model Confidence</div>
+            <div class="sc-value" id="cardModelConfidence">0%</div>
+            <div class="sc-sub" id="cardConfidenceSub">Confidence in verdict</div>
+          </div>
+          <div class="sec-card">
+            <div class="sc-label">Specific Malware Type</div>
+            <div class="sc-value" id="cardFamily" style="font-size: 1.05rem; font-family: inherit;">Not determined</div>
+            <div class="sc-sub">Binary Model Active</div>
+          </div>
+          <div class="sec-card">
+            <div class="sc-label">Sensitive Perms</div>
+            <div class="sc-value" id="cardDangerousPerms" style="color: var(--danger);">0</div>
+            <div class="sc-sub" id="cardTotalPerms">Total: 0 declared</div>
+          </div>
+        </div>
+
+        <!-- 2 Column Details: Metadata & User-Friendly SHAP Factors -->
+        <div class="res-grid-2">
+          <!-- Metadata -->
+          <div class="res-card">
+            <h4>📱 APK Overview & Metadata</h4>
+            <div class="meta-row"><span class="meta-label">Filename</span><span class="meta-value" id="resFilename">-</span></div>
+            <div class="meta-row"><span class="meta-label">Package Name</span><span class="meta-value" id="resPackage">-</span></div>
+            <div class="meta-row"><span class="meta-label">Version</span><span class="meta-value" id="resVersion">-</span></div>
+            <div class="meta-row"><span class="meta-label">APK Size</span><span class="meta-value" id="resSize">-</span></div>
+            <div class="meta-row"><span class="meta-label">SHA-256</span><span class="meta-value" id="resSHA256" style="font-size: 0.72rem;">-</span></div>
+            <div class="meta-row"><span class="meta-label">Developer / Signer</span><span class="meta-value" id="resSigner" style="font-size: 0.8rem;">-</span></div>
+            <div class="meta-row"><span class="meta-label">Signature Status</span><span class="meta-value" id="resSignature">-</span></div>
+          </div>
+
+          <!-- Level 1 User-Friendly SHAP Factors -->
+          <div class="res-card">
+            <h4>🔍 Why did we give this result?</h4>
+            <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 0.75rem;">
+              We found a few app features that influenced the security analysis:
+            </p>
+            <div style="font-size: 0.75rem; color: #64748b; margin-bottom: 0.75rem;">
+              🟢 No major warning &nbsp;|&nbsp; 🟡 Needs attention &nbsp;|&nbsp; 🔴 Increased security risk
+            </div>
+            
+            <div id="overviewUserFactors"></div>
+
+            <!-- Level 2 Collapsible Technical Details -->
+            <button class="tech-collapsible-btn" onclick="toggleOverviewTechShap()">
+              Technical ML Details ▼
+            </button>
+            <div class="tech-details-box" id="overviewTechnicalShap">
+              <h5 style="font-size: 0.82rem; margin-bottom: 0.5rem; color: #0f172a;">Raw SHAP Feature Impact:</h5>
+              <div id="overviewRawShapList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PERMISSIONS -->
+      <div id="tabPermissions" class="tab-pane">
+        <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: #0f172a;">Permission Security Analysis</h3>
+        
+        <!-- Counters -->
+        <div class="perm-counters-grid">
+          <div class="perm-counter-card p-crit">
+            <div class="p-cnt-title">Critical Risk</div>
+            <div class="p-cnt-num" id="pCountCrit">0</div>
+            <div class="p-cnt-sub" id="pPctCrit">0% of declared</div>
+          </div>
+          <div class="perm-counter-card p-high">
+            <div class="p-cnt-title">High Risk</div>
+            <div class="p-cnt-num" id="pCountHigh">0</div>
+            <div class="p-cnt-sub" id="pPctHigh">0% of declared</div>
+          </div>
+          <div class="perm-counter-card p-med">
+            <div class="p-cnt-title">Medium Risk</div>
+            <div class="p-cnt-num" id="pCountMed">0</div>
+            <div class="p-cnt-sub" id="pPctMed">0% of declared</div>
+          </div>
+          <div class="perm-counter-card p-low">
+            <div class="p-cnt-title">Low Risk</div>
+            <div class="p-cnt-num" id="pCountLow">0</div>
+            <div class="p-cnt-sub" id="pPctLow">0% of declared</div>
+          </div>
+        </div>
+
+        <!-- Risk Distribution Bar -->
+        <div style="font-size: 0.82rem; font-weight: 700; color: #64748b; margin-bottom: 0.4rem; text-transform: uppercase;">
+          Permission Risk Distribution
+        </div>
+        <div class="dist-bar-wrap">
+          <div id="distBarCrit" class="dist-seg crit" style="width: 0%;"></div>
+          <div id="distBarHigh" class="dist-seg high" style="width: 0%;"></div>
+          <div id="distBarMed" class="dist-seg med" style="width: 0%;"></div>
+          <div id="distBarLow" class="dist-seg low" style="width: 0%;"></div>
+        </div>
+
+        <!-- Most Suspicious Permissions -->
+        <div class="suspicious-box">
+          <h4 style="font-size: 1rem; margin-bottom: 0.75rem; color: #0f172a;">🚨 Most Suspicious Permissions</h4>
+          <div id="mostSuspiciousList"></div>
+        </div>
+
+        <!-- Table Controls: Search & Filter Pills -->
+        <div class="table-controls">
+          <div class="filter-pills">
+            <button class="fpill active" onclick="filterPermissions('ALL', this)">All (<span id="btnPermAll">0</span>)</button>
+            <button class="fpill" onclick="filterPermissions('CRITICAL', this)">Critical (<span id="btnPermCrit">0</span>)</button>
+            <button class="fpill" onclick="filterPermissions('HIGH', this)">High (<span id="btnPermHigh">0</span>)</button>
+            <button class="fpill" onclick="filterPermissions('MEDIUM', this)">Medium (<span id="btnPermMed">0</span>)</button>
+            <button class="fpill" onclick="filterPermissions('LOW', this)">Low (<span id="btnPermLow">0</span>)</button>
+          </div>
+          <div>
+            <input type="text" id="permSearchInput" class="search-input" placeholder="Search permissions..." oninput="searchPermissions(this.value)">
+          </div>
+        </div>
+
+        <!-- Expandable Permission Table -->
+        <div style="overflow-x: auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
+          <table class="perm-table">
+            <thead>
+              <tr>
+                <th>Permission Name</th>
+                <th style="text-align: center;">Risk Level</th>
+                <th>Inferred Intent</th>
+                <th>Risk Contribution</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="permTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: MALWARE & SECURITY ANALYSIS -->
+      <div id="tabMalware" class="tab-pane">
+        <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: #0f172a;">Malware & Security Analysis</h3>
+        
+        <div class="callout-distinction">
+          <strong>Architectural Notice:</strong> To maintain scientific accuracy, 
+          <strong>ML Predictions</strong> reflect the trained Extra Trees binary model (Benign vs Malicious), while 
+          <strong>Observed Capabilities</strong> list sensitive device permissions declared in the APK. 
+          Permissions indicate requested access, not confirmed malicious actions.
+        </div>
+
+        <div class="res-grid-2">
+          <!-- ML Prediction Card -->
+          <div class="res-card">
+            <h4>🤖 Machine Learning Result</h4>
+            <div class="meta-row"><span class="meta-label">Binary Prediction</span><span class="meta-value" id="malMLVerdict">-</span></div>
+            <div class="meta-row"><span class="meta-label">Malware Likelihood</span><span class="meta-value" id="malMLLikelihood">-</span></div>
+            <div class="meta-row"><span class="meta-label">Model Confidence</span><span class="meta-value" id="malMLConfidence">-</span></div>
+            <div class="meta-row"><span class="meta-label">Specific Malware Type</span><span class="meta-value" style="color: #64748b;">Not determined by the current model</span></div>
+            <div class="meta-row"><span class="meta-label">Model Engine</span><span class="meta-value">Extra Trees (500 trees)</span></div>
+            <p style="font-size: 0.78rem; color: #64748b; margin-top: 0.75rem; line-height: 1.4;">
+              * The current model is trained for binary classification (Benign vs Malicious). It is not trained to identify the specific malware family.
+            </p>
+          </div>
+
+          <!-- Observed APK Capabilities Card -->
+          <div class="res-card">
+            <h4>🔍 What We Found in the APK (Observed Capabilities)</h4>
+            <div id="malObservedCapabilitiesList"></div>
+            
+            <div style="background: #f1f5f9; border-radius: 8px; padding: 0.75rem; margin-top: 1rem; font-size: 0.78rem; color: #475569; line-height: 1.4;">
+              💡 <strong>Scientific Note:</strong> These permissions allow an app to access sensitive device features. Permissions alone do not prove that the app is actually using them maliciously.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SECURITY INDICATORS -->
+      <div id="tabIndicators" class="tab-pane">
+        <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: #0f172a;">Static Security Indicators</h3>
+        
+        <div class="res-grid-2">
+          <!-- Components Telemetry -->
+          <div class="res-card">
+            <h4>📦 Manifest Component Footprint</h4>
+            <div class="meta-row"><span class="meta-label">Activities</span><span class="meta-value" id="indActivities">0</span></div>
+            <div class="meta-row"><span class="meta-label">Services</span><span class="meta-value" id="indServices">0</span></div>
+            <div class="meta-row"><span class="meta-label">Broadcast Receivers</span><span class="meta-value" id="indReceivers">0</span></div>
+            <div class="meta-row"><span class="meta-label">Content Providers</span><span class="meta-value" id="indProviders">0</span></div>
+            <div class="meta-row"><span class="meta-label">Target SDK</span><span class="meta-value" id="indTargetSDK">-</span></div>
+            <div class="meta-row"><span class="meta-label">Min SDK</span><span class="meta-value" id="indMinSDK">-</span></div>
+          </div>
+
+          <!-- Compound Risk Indicators -->
+          <div class="res-card">
+            <h4>🛡️ Compound Capability Risks</h4>
+            <div id="indCompoundRisks"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: AI EXPLANATION -->
+      <div id="tabAIExplanation" class="tab-pane">
+        <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: #0f172a;">AI-Generated Security Explanation</h3>
+        
+        <!-- 1. Security Result -->
+        <div style="background: #f8fafc; border-left: 4px solid #2563eb; padding: 1.25rem 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+          <div style="font-size: 0.8rem; text-transform: uppercase; font-weight: 700; color: #64748b; margin-bottom: 0.25rem;">Security Result</div>
+          <h4 id="aiSecurityResult" style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">-</h4>
+        </div>
+
+        <!-- 2. Why? -->
+        <div class="res-card" style="margin-bottom: 1.5rem;">
+          <h4>Why?</h4>
+          <p id="aiWhy" style="color: #334155; line-height: 1.6; font-size: 0.95rem;"></p>
+        </div>
+
+        <div class="res-grid-2">
+          <!-- 3. What we found -->
+          <div class="res-card">
+            <h4>What We Found</h4>
+            <ul id="aiWhatWeFound" style="padding-left: 1.25rem; font-size: 0.88rem; color: #334155; line-height: 1.6;"></ul>
+          </div>
+
+          <!-- 4. What does this mean? -->
+          <div class="res-card">
+            <h4>What Does This Mean?</h4>
+            <p id="aiWhatItMeans" style="color: #334155; line-height: 1.6; font-size: 0.9rem;"></p>
+          </div>
+        </div>
+
+        <!-- 5. What should I do? -->
+        <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;">
+          <h4 style="font-size: 1rem; font-weight: 700; color: #b91c1c; margin-bottom: 0.35rem;">🛡️ What Should I Do?</h4>
+          <p id="aiWhatShouldDo" style="color: #450a0a; font-size: 0.92rem; line-height: 1.5;"></p>
+        </div>
+
+        <!-- 6. Collapsible Technical Analysis for Cybersecurity Users -->
+        <div class="res-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="toggleTechnicalAnalysis()">
+            <h4 style="margin: 0;">🔬 Technical Details (For Cybersecurity Analysts)</h4>
+            <span id="techToggleIcon" style="font-size: 1.2rem; font-weight: bold; color: #64748b;">▼</span>
+          </div>
+          <div id="techAnalysisContent" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+            <div class="meta-row"><span class="meta-label">Model Architecture</span><span class="meta-value" id="techModelArch">-</span></div>
+            <div class="meta-row"><span class="meta-label">Decision Threshold</span><span class="meta-value" id="techThreshold">-</span></div>
+            <div class="meta-row"><span class="meta-label">Malware Likelihood</span><span class="meta-value" id="techMalwareLikelihood">-</span></div>
+            <div class="meta-row"><span class="meta-label">Model Confidence</span><span class="meta-value" id="techModelConfidence">-</span></div>
+            <div class="meta-row"><span class="meta-label">APK SHA-256</span><span class="meta-value" id="techSHA256" style="font-size: 0.75rem;">-</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: SECURITY REPORT -->
+      <div id="tabReport" class="tab-pane">
+        <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: #0f172a;">Downloadable APK Security Check Report</h3>
+        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">
+          Download a professional security audit report in standard PDF or standalone HTML formats. Designed with a simple user summary first, followed by technical telemetry.
+        </p>
+
+        <!-- Download Buttons -->
+        <div class="report-actions-bar">
+          <a id="btnDownloadPDF" href="#" target="_blank" class="btn-download-pdf">
+            📄 Download PDF Report
+          </a>
+          <a id="btnDownloadHTML" href="#" target="_blank" class="btn-download-html">
+            🌐 Download HTML Report
+          </a>
+          <button class="btn-contact" style="color: #0f172a; border-color: #cbd5e1;" onclick="switchTab('tabOverview', document.querySelectorAll('.dashboard-tabs .tab-btn')[0])">
+            ← Back to Dashboard
+          </button>
+        </div>
+
+        <!-- Report Summary Preview (Page 1 User-Friendly Section) -->
+        <div class="res-card">
+          <h4>📋 Report Summary Preview</h4>
+          <div class="meta-row"><span class="meta-label">Report ID</span><span class="meta-value" id="reportIdVal">-</span></div>
+          <div class="meta-row"><span class="meta-label">Target File</span><span class="meta-value" id="reportFileVal">-</span></div>
+          <div class="meta-row"><span class="meta-label">Overall Result</span><span class="meta-value" id="reportVerdictVal">-</span></div>
+          <div class="meta-row"><span class="meta-label">Malware Likelihood</span><span class="meta-value" id="reportLikelihoodVal">-</span></div>
+          <div class="meta-row"><span class="meta-label">Model Confidence</span><span class="meta-value" id="reportConfidenceVal">-</span></div>
+          <div class="meta-row"><span class="meta-label">Sensitive Permissions</span><span class="meta-value" id="reportHighPermsVal">-</span></div>
+          
+          <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+            <div style="font-weight: 700; color: #0f172a; margin-bottom: 0.35rem; font-size: 0.9rem;">In Simple Words:</div>
+            <p id="reportSimpleWordsVal" style="font-size: 0.88rem; color: #475569; line-height: 1.5; margin: 0;"></p>
+          </div>
+          <div style="margin-top: 1rem;">
+            <div style="font-weight: 700; color: #0f172a; margin-bottom: 0.35rem; font-size: 0.9rem;">Recommended Action:</div>
+            <p id="reportActionVal" style="font-size: 0.88rem; color: #475569; line-height: 1.5; margin: 0;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reset / Scan Another Button -->
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <button class="btn-lime" onclick="resetAll()">
+          Scan Another APK File ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyframe Spin Animation -->
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    let currentAnalysisData = null;
+    let allPermissionsList = [];
+    let currentPermFilter = 'ALL';
+    let progressTimer = null;
+
+    const phoneDropzone = document.getElementById('phoneDropzone');
+    const apkFileInput = document.getElementById('apkFileInput');
+    const phoneLoading = document.getElementById('phoneLoading');
+    const phoneQuickResult = document.getElementById('phoneQuickResult');
+    const resultsView = document.getElementById('resultsView');
+
+    // Navigation Helpers
+    function updateNavActive(activeId) {
+      document.querySelectorAll('.nav-pill .nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      const target = document.getElementById(activeId);
+      if (target) target.classList.add('active');
+    }
+
+    function navHome(e) {
+      if (e) e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateNavActive('navLinkHome');
+      document.title = 'APKDefender | Android APK Security Analyzer';
+    }
+
+    function navAbout(e) {
+      if (e) e.preventDefault();
+      const el = document.getElementById('aboutAI');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      updateNavActive('navLinkAbout');
+      document.title = 'APKDefender | About AI';
+    }
+
+    function navPipeline(e) {
+      if (e) e.preventDefault();
+      const el = document.getElementById('pipeline');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      updateNavActive('navLinkPipeline');
+      document.title = 'APKDefender | Analysis Pipeline';
+    }
+
+    function navDashboard(e) {
+      if (e) e.preventDefault();
+      if (currentAnalysisData) {
+        resultsView.style.display = 'block';
+        resultsView.scrollIntoView({ behavior: 'smooth' });
+        updateNavActive('navLinkDashboard');
+        document.title = 'APKDefender | Security Dashboard';
+      } else {
+        document.getElementById('phoneDropzone').scrollIntoView({ behavior: 'smooth' });
+        showError('Please upload an Android APK file first to view the security analysis dashboard.');
+      }
+    }
+
+    function navUpload(e) {
+      if (e) e.preventDefault();
+      document.getElementById('phoneDropzone').scrollIntoView({ behavior: 'smooth' });
+      apkFileInput.click();
+    }
+
+    // Modal Helpers
+    function openHowItWorksModal() {
+      document.getElementById('howItWorksModal').style.display = 'flex';
+    }
+
+    function closeHowItWorksModal() {
+      document.getElementById('howItWorksModal').style.display = 'none';
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === 'howItWorksModal') {
+        closeHowItWorksModal();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHowItWorksModal();
+      }
+    });
+
+    // Error Component Helpers
+    function showError(msg) {
+      const errBox = document.getElementById('errorNotification');
+      const errText = document.getElementById('errorMessageText');
+      if (errBox && errText) {
+        errText.innerText = msg;
+        errBox.style.display = 'flex';
+        errBox.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function dismissError() {
+      const errBox = document.getElementById('errorNotification');
+      if (errBox) errBox.style.display = 'none';
+    }
+
+    // Stepped Loading Progress
+    function startLoadingProgress() {
+      const stepValidate = document.getElementById('pStepValidate');
+      const stepExtract = document.getElementById('pStepExtract');
+      const stepPerms = document.getElementById('pStepPerms');
+      const stepML = document.getElementById('pStepML');
+      const stepReport = document.getElementById('pStepReport');
+
+      stepValidate.style.color = '#10b981';
+      stepValidate.innerText = '✓ APK validated';
+      stepExtract.style.color = '#2563eb';
+      stepExtract.innerText = '● Extracting APK features';
+      stepPerms.style.color = '#94a3b8';
+      stepPerms.innerText = '○ Analyzing permissions';
+      stepML.style.color = '#94a3b8';
+      stepML.innerText = '○ Running ML analysis';
+      stepReport.style.color = '#94a3b8';
+      stepReport.innerText = '○ Preparing security report';
+
+      let count = 0;
+      progressTimer = setInterval(() => {
+        count++;
+        if (count === 1) {
+          stepExtract.style.color = '#10b981';
+          stepExtract.innerText = '✓ Extracted APK features';
+          stepPerms.style.color = '#2563eb';
+          stepPerms.innerText = '● Analyzing permissions';
+        } else if (count === 2) {
+          stepPerms.style.color = '#10b981';
+          stepPerms.innerText = '✓ Permissions analyzed';
+          stepML.style.color = '#2563eb';
+          stepML.innerText = '● Running Extra Trees analysis';
+        } else if (count >= 3) {
+          stepML.style.color = '#10b981';
+          stepML.innerText = '✓ ML analysis complete';
+          stepReport.style.color = '#2563eb';
+          stepReport.innerText = '● Preparing security report';
+          clearInterval(progressTimer);
+        }
+      }, 700);
+    }
+
+    function stopLoadingProgress() {
+      if (progressTimer) clearInterval(progressTimer);
+    }
+
+    // Drag & Drop Listeners
+    phoneDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      phoneDropzone.classList.add('dragover');
+    });
+
+    phoneDropzone.addEventListener('dragleave', () => {
+      phoneDropzone.classList.remove('dragover');
+    });
+
+    phoneDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      phoneDropzone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) {
+        uploadAPK(e.dataTransfer.files[0]);
+      }
+    });
+
+    apkFileInput.addEventListener('change', () => {
+      if (apkFileInput.files.length) {
+        uploadAPK(apkFileInput.files[0]);
+      }
+    });
+
+    async function uploadAPK(file) {
+      if (!file.name.toLowerCase().endsWith('.apk')) {
+        showError('Please select a valid Android .apk file.');
+        return;
+      }
+
+      dismissError();
+      phoneDropzone.style.display = 'none';
+      phoneLoading.style.display = 'block';
+      phoneQuickResult.style.display = 'none';
+      resultsView.style.display = 'none';
+
+      startLoadingProgress();
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const res = await fetch('/api/analyze', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || 'Analysis failed');
+        }
+
+        const data = await res.json();
+        currentAnalysisData = data;
+        renderDashboard(data);
+      } catch (err) {
+        stopLoadingProgress();
+        showError('Analysis Error: ' + err.message + '. Please ensure the file is a valid Android APK.');
+        resetAll();
+      }
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.dashboard-tabs .tab-btn').forEach(el => el.classList.remove('active'));
+      
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+
+      const titles = {
+        'tabOverview': 'APKDefender | Security Dashboard',
+        'tabPermissions': 'APKDefender | Permission Analysis',
+        'tabMalware': 'APKDefender | Malware & Security Analysis',
+        'tabIndicators': 'APKDefender | Security Indicators',
+        'tabAIExplanation': 'APKDefender | AI Explanation',
+        'tabReport': 'APKDefender | Security Report'
+      };
+      if (titles[tabId]) document.title = titles[tabId];
+    }
+
+    function renderDashboard(data) {
+      stopLoadingProgress();
+      phoneLoading.style.display = 'none';
+      phoneQuickResult.style.display = 'block';
+
+      const vLevel = data.verdict_level || (data.prediction === 'MALICIOUS' ? 'HIGH_RISK' : 'LIKELY_SAFE');
+      const malwarePct = data.malware_likelihood_percentage !== undefined ? data.malware_likelihood_percentage : data.risk_score_percentage;
+      const confidencePct = data.model_confidence_percentage !== undefined ? data.model_confidence_percentage : (100 - malwarePct);
+
+      const meta = data.apk_metadata || {};
+      const permRes = data.permission_analysis || {};
+      const permSum = permRes.summary || {};
+      const permDist = permRes.distribution || {};
+      const famRes = data.family_analysis || {};
+      const aiExp = data.ai_explanation || {};
+
+      // 1. Phone Mockup Mini Card
+      const miniBadge = document.getElementById('miniVerdictBadge');
+      const miniRisk = document.getElementById('miniRiskNumber');
+      if (vLevel === 'HIGH_RISK') {
+        miniBadge.innerText = '🔴 HIGH RISK';
+        miniBadge.style.background = '#fee2e2';
+        miniBadge.style.color = '#ef4444';
+        miniRisk.style.color = '#ef4444';
+      } else if (vLevel === 'NEEDS_CAUTION') {
+        miniBadge.innerText = '🟡 CAUTION';
+        miniBadge.style.background = '#fef3c7';
+        miniBadge.style.color = '#d97706';
+        miniRisk.style.color = '#d97706';
+      } else {
+        miniBadge.innerText = '🟢 LOW CONCERN';
+        miniBadge.style.background = '#dcfce7';
+        miniBadge.style.color = '#10b981';
+        miniRisk.style.color = '#10b981';
+      }
+      miniRisk.innerText = malwarePct + '%';
+
+      // 2. Top Verdict Banner
+      resultsView.style.display = 'block';
+      resultsView.scrollIntoView({ behavior: 'smooth' });
+      updateNavActive('navLinkDashboard');
+      document.title = 'APKDefender | Security Dashboard';
+
+      const vBanner = document.getElementById('verdictBanner');
+      const fullTitle = document.getElementById('fullVerdictTitle');
+      const fullSub = document.getElementById('fullVerdictSub');
+      const fRisk = document.getElementById('fullRiskScore');
+      const fConfSub = document.getElementById('fullConfidenceSub');
+
+      if (vLevel === 'HIGH_RISK') {
+        vBanner.className = 'verdict-banner malicious';
+        fullTitle.className = 'verdict-badge-title text-malicious';
+        fullTitle.innerHTML = '🔴 HIGH RISK';
+        fullSub.innerText = 'The analysis found multiple indicators associated with potentially malicious applications. We recommend verifying the APK source before installing it.';
+        fRisk.style.color = '#ef4444';
+      } else if (vLevel === 'NEEDS_CAUTION') {
+        vBanner.className = 'verdict-banner caution';
+        fullTitle.className = 'verdict-badge-title text-caution';
+        fullTitle.innerHTML = '🟡 NEEDS CAUTION';
+        fullSub.innerText = 'The analysis found some characteristics that deserve attention, but the available evidence is not enough to classify the APK as clearly malicious.';
+        fRisk.style.color = '#d97706';
+      } else {
+        vBanner.className = 'verdict-banner benign';
+        fullTitle.className = 'verdict-badge-title text-benign';
+        fullTitle.innerHTML = '🟢 LOW CONCERN';
+        fullSub.innerText = 'The analysis did not find enough evidence to classify this APK as malicious. This does not guarantee that the app is completely safe.';
+        fRisk.style.color = '#10b981';
+      }
+      fRisk.innerText = malwarePct + '%';
+      fConfSub.innerText = `Model Confidence: ${confidencePct}%`;
+
+      // Dynamic Caution Explanation Box
+      const cautionBox = document.getElementById('cautionExplainerBox');
+      const cautionList = document.getElementById('cautionReasonsList');
+      if (vLevel === 'NEEDS_CAUTION') {
+        cautionBox.style.display = 'block';
+        cautionList.innerHTML = '';
+        const sensitiveCount = (permSum.critical_count || 0) + (permSum.high_count || 0);
+
+        const reasons = [];
+        if (sensitiveCount > 0) {
+          reasons.push(`${sensitiveCount} sensitive permissions were detected in the application manifest.`);
+        }
+        if (famRes.observed_capabilities && famRes.observed_capabilities.length > 0) {
+          const capNames = famRes.observed_capabilities.slice(0, 3).map(c => c.name).join(', ');
+          reasons.push(`Some requested capabilities can access sensitive device information (${capNames}).`);
+        }
+        reasons.push(`The model result (${malwarePct}%) is relatively close to the decision threshold (${Math.round((data.threshold || 0.50) * 100)}%).`);
+        if ((data.feature_dict && data.feature_dict['JAVA_REFLECTION'] > 0) || (data.feature_dict && data.feature_dict["'JAVA_REFLECTION'"] > 0)) {
+          reasons.push('Dynamic code reflection was detected in application bytecode.');
+        }
+        if (!meta.is_signed) {
+          reasons.push('The APK is not signed with a valid digital certificate.');
+        }
+
+        reasons.forEach(r => {
+          const li = document.createElement('li');
+          li.innerText = r;
+          cautionList.appendChild(li);
+        });
+      } else {
+        cautionBox.style.display = 'none';
+      }
+
+      // 3. TAB 1: Overview Cards
+      const displayVerdict = vLevel === 'HIGH_RISK' ? 'HIGH RISK' : (vLevel === 'NEEDS_CAUTION' ? 'NEEDS CAUTION' : 'LOW CONCERN');
+      document.getElementById('cardMalwareLikelihood').innerText = malwarePct + '%';
+      document.getElementById('cardMalwareLikelihood').style.color = (vLevel === 'HIGH_RISK') ? '#ef4444' : ((vLevel === 'NEEDS_CAUTION') ? '#d97706' : '#10b981');
+      document.getElementById('cardVerdictLabel').innerText = 'Verdict: ' + displayVerdict;
+
+      document.getElementById('cardModelConfidence').innerText = confidencePct + '%';
+      document.getElementById('cardConfidenceSub').innerText = `Confidence in ${displayVerdict}`;
+
+      document.getElementById('cardFamily').innerText = famRes.specific_malware_type || 'Not determined';
+      document.getElementById('cardDangerousPerms').innerText = (permSum.critical_count || 0) + (permSum.high_count || 0);
+      document.getElementById('cardTotalPerms').innerText = `Total: ${permSum.total || 0} declared`;
+
+      // Metadata card
+      document.getElementById('resFilename').innerText = data.filename || '-';
+      document.getElementById('resPackage').innerText = meta.package_name || '-';
+      document.getElementById('resVersion').innerText = `${meta.version_name} (${meta.version_code})`;
+      document.getElementById('resSize').innerText = meta.file_size_human || '-';
+      document.getElementById('resSHA256').innerText = meta.sha256 || '-';
+      document.getElementById('resSigner').innerText = meta.signer_info || '-';
+      document.getElementById('resSignature').innerText = meta.is_signed ? '✅ Valid Cryptographic Signature' : '⚠️ Unsigned / Invalid';
+
+      // Level 1 User-Friendly SHAP Factors
+      const userFactorsBox = document.getElementById('overviewUserFactors');
+      userFactorsBox.innerHTML = '';
+      const userFactors = data.user_friendly_factors || [];
+      if (userFactors.length) {
+        userFactors.forEach(uf => {
+          const div = document.createElement('div');
+          div.className = 'user-factor-item';
+          div.innerHTML = `
+            <div class="user-factor-header">
+              <span class="user-factor-title">${uf.badge} ${uf.title}</span>
+              <span style="font-size: 0.72rem; color: #64748b;">${uf.badge_text}</span>
+            </div>
+            <p class="user-factor-desc">${uf.description}</p>
+          `;
+          userFactorsBox.appendChild(div);
+        });
+      } else {
+        userFactorsBox.innerHTML = '<p style="color: #64748b; font-size: 0.88rem;">No significant feature impacts flagged.</p>';
+      }
+
+      // Level 2 Raw SHAP Factors
+      const rawShapBox = document.getElementById('overviewRawShapList');
+      rawShapBox.innerHTML = '';
+      const rawShap = data.top_risk_factors || [];
+      if (rawShap.length) {
+        rawShap.forEach(rf => {
+          const div = document.createElement('div');
+          div.style.cssText = 'display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.8rem; font-family: monospace;';
+          div.innerHTML = `<span>${rf.feature}</span><span style="color: #ef4444; font-weight: bold;">+${rf.shap_impact.toFixed(4)}</span>`;
+          rawShapBox.appendChild(div);
+        });
+      }
+
+      // 4. TAB 2: Permissions
+      document.getElementById('pCountCrit').innerText = permSum.critical_count || 0;
+      document.getElementById('pPctCrit').innerText = `${permDist.critical_pct || 0}% of declared`;
+      document.getElementById('pCountHigh').innerText = permSum.high_count || 0;
+      document.getElementById('pPctHigh').innerText = `${permDist.high_pct || 0}% of declared`;
+      document.getElementById('pCountMed').innerText = permSum.medium_count || 0;
+      document.getElementById('pPctMed').innerText = `${permDist.medium_pct || 0}% of declared`;
+      document.getElementById('pCountLow').innerText = permSum.low_count || 0;
+      document.getElementById('pPctLow').innerText = `${permDist.low_pct || 0}% of declared`;
+
+      document.getElementById('distBarCrit').style.width = `${permDist.critical_pct || 0}%`;
+      document.getElementById('distBarHigh').style.width = `${permDist.high_pct || 0}%`;
+      document.getElementById('distBarMed').style.width = `${permDist.medium_pct || 0}%`;
+      document.getElementById('distBarLow').style.width = `${permDist.low_pct || 0}%`;
+
+      const suspList = document.getElementById('mostSuspiciousList');
+      suspList.innerHTML = '';
+      const suspicious = permRes.most_suspicious || [];
+      if (suspicious.length) {
+        suspicious.forEach((p, idx) => {
+          const div = document.createElement('div');
+          div.className = 'suspicious-item';
+          const badgeClass = p.risk_level === 'CRITICAL' ? 'badge-crit' : 'badge-high';
+          div.innerHTML = `
+            <div>
+              <strong style="font-family: monospace; font-size: 0.9rem;">${idx + 1}. ${p.short_name}</strong>
+              <div style="font-size: 0.78rem; color: #64748b;">${p.explanation}</div>
+            </div>
+            <span class="perm-badge ${badgeClass}">${p.risk_level}</span>
+          `;
+          suspList.appendChild(div);
+        });
+      } else {
+        suspList.innerHTML = '<p style="color: #64748b; font-size: 0.85rem;">No critical or high-risk permissions requested.</p>';
+      }
+
+      allPermissionsList = permRes.permissions_detail || [];
+      document.getElementById('btnPermAll').innerText = allPermissionsList.length;
+      document.getElementById('btnPermCrit').innerText = permSum.critical_count || 0;
+      document.getElementById('btnPermHigh').innerText = permSum.high_count || 0;
+      document.getElementById('btnPermMed').innerText = permSum.medium_count || 0;
+      document.getElementById('btnPermLow').innerText = permSum.low_count || 0;
+
+      renderPermissionTable(allPermissionsList);
+
+      // 5. TAB 3: Malware & Security Analysis
+      document.getElementById('malMLVerdict').innerText = data.prediction;
+      document.getElementById('malMLLikelihood').innerText = malwarePct + '%';
+      document.getElementById('malMLConfidence').innerText = confidencePct + '%';
+
+      // Observed Capabilities list
+      const obsCapList = document.getElementById('malObservedCapabilitiesList');
+      obsCapList.innerHTML = '';
+      const caps = famRes.observed_capabilities || [];
+      if (caps.length) {
+        caps.forEach(c => {
+          const div = document.createElement('div');
+          div.style.cssText = 'padding: 0.65rem 0.85rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.85rem;';
+          div.innerHTML = `<strong>${c.icon} ${c.name}:</strong> <span style="color: #475569;">${c.description}</span>`;
+          obsCapList.appendChild(div);
+        });
+      } else {
+        obsCapList.innerHTML = '<p style="color: #64748b; font-size: 0.85rem;">No sensitive device capabilities detected in static analysis.</p>';
+      }
+
+      // 6. TAB 4: Security Indicators
+      document.getElementById('indActivities').innerText = meta.num_activities || 0;
+      document.getElementById('indServices').innerText = meta.num_services || 0;
+      document.getElementById('indReceivers').innerText = meta.num_receivers || 0;
+      document.getElementById('indProviders').innerText = meta.num_providers || 0;
+      document.getElementById('indTargetSDK').innerText = meta.target_sdk || '-';
+      document.getElementById('indMinSDK').innerText = meta.min_sdk || '-';
+
+      const compoundBox = document.getElementById('indCompoundRisks');
+      compoundBox.innerHTML = '';
+      const cRisks = permRes.compound_risks || [];
+      if (cRisks.length) {
+        cRisks.forEach(cr => {
+          const div = document.createElement('div');
+          div.style.cssText = 'background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.5rem;';
+          div.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong style="color: #b91c1c; font-size: 0.88rem;">${cr.name}</strong>
+              <span class="perm-badge badge-crit">${cr.severity}</span>
+            </div>
+            <p style="font-size: 0.8rem; color: #475569; margin-top: 0.25rem;">${cr.description}</p>
+          `;
+          compoundBox.appendChild(div);
+        });
+      } else {
+        compoundBox.innerHTML = '<p style="color: #64748b; font-size: 0.85rem;">No dangerous compound permission patterns detected.</p>';
+      }
+
+      // 7. TAB 5: AI Explanation
+      document.getElementById('aiSecurityResult').innerText = aiExp.security_result || displayVerdict;
+      document.getElementById('aiWhy').innerText = aiExp.why || '-';
+
+      const whatFoundList = document.getElementById('aiWhatWeFound');
+      whatFoundList.innerHTML = '';
+      (aiExp.what_we_found || []).forEach(item => {
+        const li = document.createElement('li');
+        li.innerText = item;
+        whatFoundList.appendChild(li);
+      });
+
+      document.getElementById('aiWhatItMeans').innerText = aiExp.what_does_this_mean || '-';
+      document.getElementById('aiWhatShouldDo').innerText = aiExp.what_should_i_do || '-';
+
+      const tech = aiExp.technical_analysis || {};
+      document.getElementById('techModelArch').innerText = tech.model_architecture || 'Extra Trees Classifier';
+      document.getElementById('techThreshold').innerText = tech.decision_threshold || '0.50';
+      document.getElementById('techMalwareLikelihood').innerText = tech.malware_likelihood || `${malwarePct}%`;
+      document.getElementById('techModelConfidence').innerText = tech.model_confidence || `${confidencePct}%`;
+      document.getElementById('techSHA256').innerText = tech.sha256 || meta.sha256 || 'N/A';
+
+      // 8. TAB 6: Security Report Download Links & Preview
+      const reportId = data.report_id;
+      document.getElementById('btnDownloadPDF').href = `/api/report/${reportId}/pdf`;
+      document.getElementById('btnDownloadHTML').href = `/api/report/${reportId}/html`;
+      document.getElementById('reportIdVal').innerText = reportId;
+      document.getElementById('reportFileVal').innerText = data.filename;
+      document.getElementById('reportVerdictVal').innerText = displayVerdict;
+      document.getElementById('reportLikelihoodVal').innerText = `${malwarePct}%`;
+      document.getElementById('reportConfidenceVal').innerText = `${confidencePct}%`;
+      document.getElementById('reportHighPermsVal').innerText = (permSum.critical_count || 0) + (permSum.high_count || 0);
+      document.getElementById('reportSimpleWordsVal').innerText = aiExp.why || 'No assessment summary available.';
+      document.getElementById('reportActionVal').innerText = aiExp.what_should_i_do || 'Review APK source before installing.';
+    }
+
+    function renderPermissionTable(perms) {
+      const tbody = document.getElementById('permTableBody');
+      tbody.innerHTML = '';
+
+      if (!perms.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #64748b; padding: 1.5rem;">No permissions match current filter.</td></tr>';
+        return;
+      }
+
+      perms.forEach((p, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'clickable';
+        tr.id = `permRow_${idx}`;
+        
+        let badgeClass = 'badge-low';
+        if (p.risk_level === 'CRITICAL') badgeClass = 'badge-crit';
+        else if (p.risk_level === 'HIGH') badgeClass = 'badge-high';
+        else if (p.risk_level === 'MEDIUM') badgeClass = 'badge-med';
+
+        tr.innerHTML = `
+          <td>
+            <div style="font-weight: 700; font-family: monospace;">${p.short_name}</div>
+            <div style="font-size: 0.72rem; color: #64748b;">${p.name}</div>
+          </td>
+          <td style="text-align: center;">
+            <span class="perm-badge ${badgeClass}">${p.risk_level}</span>
+          </td>
+          <td style="color: #475569;">${p.why_requested}</td>
+          <td style="font-family: monospace; font-weight: 700;">+${p.contribution_score}</td>
+          <td>
+            <button style="background: transparent; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 8px; font-size: 0.75rem; cursor: pointer;" onclick="togglePermDetail(${idx})">
+              Toggle
+            </button>
+          </td>
+        `;
+
+        const detailTr = document.createElement('tr');
+        detailTr.id = `permDetail_${idx}`;
+        detailTr.style.display = 'none';
+        
+        const abuses = (p.potential_abuse || []).map(a => `<li>${a}</li>`).join('');
+        detailTr.innerHTML = `
+          <td colspan="5" style="padding: 0 0.75rem 0.75rem;">
+            <div class="perm-expand-content">
+              <strong>Definition:</strong> ${p.explanation}<br/>
+              <strong style="display: block; margin-top: 0.35rem;">Potential Abuse Vectors:</strong>
+              <ul style="padding-left: 1.25rem; margin-top: 0.2rem;">${abuses}</ul>
+            </div>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+        tbody.appendChild(detailTr);
+      });
+    }
+
+    function togglePermDetail(idx) {
+      const el = document.getElementById(`permDetail_${idx}`);
+      if (el) {
+        el.style.display = el.style.display === 'none' ? 'table-row' : 'none';
+      }
+    }
+
+    function filterPermissions(level, btn) {
+      currentPermFilter = level;
+      document.querySelectorAll('.fpill').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyFilters();
+    }
+
+    function searchPermissions(query) {
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('permSearchInput').value || '').toLowerCase();
+      let filtered = allPermissionsList;
+
+      if (currentPermFilter !== 'ALL') {
+        filtered = filtered.filter(p => p.risk_level === currentPermFilter);
+      }
+
+      if (q) {
+        filtered = filtered.filter(p => 
+          p.short_name.toLowerCase().includes(q) || 
+          p.name.toLowerCase().includes(q) || 
+          p.explanation.toLowerCase().includes(q)
+        );
+      }
+
+      renderPermissionTable(filtered);
+    }
+
+    function toggleTechnicalAnalysis() {
+      const content = document.getElementById('techAnalysisContent');
+      const icon = document.getElementById('techToggleIcon');
+      if (content.style.display === 'none') {
+        content.style.display = 'block';
+        icon.innerText = '▲';
+      } else {
+        content.style.display = 'none';
+        icon.innerText = '▼';
+      }
+    }
+
+    function toggleOverviewTechShap() {
+      const box = document.getElementById('overviewTechnicalShap');
+      box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function resetAll() {
+      stopLoadingProgress();
+      resultsView.style.display = 'none';
+      phoneLoading.style.display = 'none';
+      phoneQuickResult.style.display = 'none';
+      phoneDropzone.style.display = 'block';
+      apkFileInput.value = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
