@@ -1175,6 +1175,162 @@
       .pipeline-grid { grid-template-columns: 1fr; }
       .about-grid-2 { grid-template-columns: 1fr; }
     }
+
+    /* =========================================
+       APKDEFENDER 2.0 EXTENSIONS
+       ========================================= */
+    /* VirusTotal Card */
+    .vt-banner-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .vt-pill-clean { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; font-weight: 700; }
+    .vt-pill-malicious { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; font-weight: 700; }
+    .vt-pill-neutral { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; font-weight: 600; }
+
+    /* Smart Permission Categories Grid */
+    .smart-perm-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .smart-perm-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.9rem;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .smart-perm-card:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+    }
+    .smart-perm-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.2rem;
+    }
+    .smart-perm-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Batch Scanner Section */
+    .batch-dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 20px;
+      padding: 2.75rem 2rem;
+      text-align: center;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .batch-dropzone:hover, .batch-dropzone.dragover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .batch-queue-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .batch-queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+    }
+    .batch-queue-item:last-child {
+      border-bottom: none;
+    }
+
+    /* History & Filter Bars */
+    .history-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+    .history-table th {
+      background: #f8fafc;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      color: #475569;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .history-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+    .history-table tr:hover td {
+      background: #f8fafc;
+    }
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      margin-top: 1rem;
+    }
+
+    /* Details Modal */
+    .app-modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .app-modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    @media (max-width: 960px) {
+      .smart-perm-grid { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -1193,6 +1349,8 @@
         <a href="#aboutAI" class="nav-link" id="navLinkAbout" onclick="navAbout(event)">About AI</a>
         <a href="#pipeline" class="nav-link" id="navLinkPipeline" onclick="navPipeline(event)">Pipeline</a>
         <a href="#resultsSection" class="nav-link" id="navLinkDashboard" onclick="navDashboard(event)">Dashboard</a>
+        <a href="#batchSection" class="nav-link" id="navLinkBatch" onclick="navBatch(event)">Batch Scanner</a>
+        <a href="#historySection" class="nav-link" id="navLinkHistory" onclick="navHistory(event)">Scan History</a>
       </div>
       <button class="btn-contact" onclick="navUpload(event)">
         Upload APK
@@ -1616,6 +1774,33 @@
 
       <!-- TAB 1: OVERVIEW -->
       <div id="tabOverview" class="tab-pane active">
+        <!-- VirusTotal External Threat Intelligence Card -->
+        <div class="vt-banner-card" id="vtOverviewCard">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div id="vtIconBadge" style="width: 46px; height: 46px; border-radius: 12px; background: #eff6ff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
+              🛡️
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <h4 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">VirusTotal Threat Intelligence</h4>
+                <span id="vtStatusPill" class="perm-badge vt-pill-neutral">Not Queried</span>
+              </div>
+              <p id="vtSummaryText" style="font-size: 0.85rem; color: #64748b; margin: 0.25rem 0 0 0;">
+                External antivirus consensus based on SHA-256 file reputation.
+              </p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 1.25rem;">
+            <div style="text-align: right;">
+              <div style="font-size: 0.72rem; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em;">Detections</div>
+              <div id="vtDetectionRatio" style="font-size: 1.35rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: #0f172a;">- / -</div>
+            </div>
+            <a id="vtPermalinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: none; color: #2563eb; border-color: #93c5fd; text-decoration: none; font-size: 0.82rem; padding: 0.45rem 0.95rem;">
+              View on VirusTotal ↗
+            </a>
+          </div>
+        </div>
+
         <!-- 4 Key Security Overview Cards -->
         <div class="sec-cards-grid">
           <div class="sec-card">
@@ -1680,8 +1865,57 @@
 
       <!-- TAB 2: PERMISSIONS -->
       <div id="tabPermissions" class="tab-pane">
-        <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: #0f172a;">Permission Security Analysis</h3>
-        
+        <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: #0f172a;">Smart Permission Security Analysis</h3>
+        <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 1.25rem;">
+          Categorized across 5 functional tiers with legitimate-app context awareness and compound pattern detection.
+        </p>
+
+        <!-- Smart 5-Category Breakdown -->
+        <div class="smart-perm-grid">
+          <div class="smart-perm-card" style="border-top: 3px solid #ef4444;">
+            <div class="smart-perm-num" id="spCountHighRisk" style="color: #ef4444;">0</div>
+            <div class="smart-perm-title">High Risk</div>
+          </div>
+          <div class="smart-perm-card" style="border-top: 3px solid #f59e0b;">
+            <div class="smart-perm-num" id="spCountMedRisk" style="color: #d97706;">0</div>
+            <div class="smart-perm-title">Medium Risk</div>
+          </div>
+          <div class="smart-perm-card" style="border-top: 3px solid #10b981;">
+            <div class="smart-perm-num" id="spCountLowRisk" style="color: #10b981;">0</div>
+            <div class="smart-perm-title">Low Risk</div>
+          </div>
+          <div class="smart-perm-card" style="border-top: 3px solid #3b82f6;">
+            <div class="smart-perm-num" id="spCountContext" style="color: #2563eb;">0</div>
+            <div class="smart-perm-title">Context-Dependent</div>
+          </div>
+          <div class="smart-perm-card" style="border-top: 3px solid #94a3b8;">
+            <div class="smart-perm-num" id="spCountUnclassified" style="color: #64748b;">0</div>
+            <div class="smart-perm-title">Unclassified</div>
+          </div>
+        </div>
+
+        <!-- Legitimate App Context Alert (e.g. Alarm / Clock) -->
+        <div id="permContextAlertBox" style="display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
+          <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+            <span style="font-size: 1.25rem;">⏰</span>
+            <div>
+              <strong style="color: #15803d; font-size: 0.92rem;">App Category Context Check</strong>
+              <p id="permContextAlertText" style="font-size: 0.85rem; color: #166534; margin: 0.25rem 0 0 0; line-height: 1.5;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suspicious Compound Combinations Alert -->
+        <div id="permCombinationsAlertBox" style="display: none; background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
+          <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+            <span id="permCombinationsIcon" style="font-size: 1.25rem;">⚠️</span>
+            <div style="flex: 1;">
+              <strong id="permCombinationsTitle" style="color: #b91c1c; font-size: 0.92rem;">Suspicious Permission Combinations Detected</strong>
+              <div id="permCombinationsList" style="margin-top: 0.5rem;"></div>
+            </div>
+          </div>
+        </div>
+
         <!-- Counters -->
         <div class="perm-counters-grid">
           <div class="perm-counter-card p-crit">
@@ -1918,6 +2152,255 @@
     </div>
   </div>
 
+  <!-- =========================================
+       BATCH APK SCANNING SECTION
+       ========================================= -->
+  <div class="content-section" id="batchSection" style="padding-top: 3.5rem; border-top: 1px solid #e2e8f0; margin-top: 2rem;">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto 2.5rem;">
+      <div class="tag-welcome" style="color: #2563eb; justify-content: center;">
+        <span class="circle-green" style="background: #2563eb; box-shadow: 0 0 10px #2563eb;"></span>
+        Multi-APK Sequential Evaluation Engine
+      </div>
+      <h2 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">Batch APK Scanner</h2>
+      <p style="font-size: 0.95rem; color: #64748b; line-height: 1.6;">
+        Upload up to 10 Android APK files (up to 60MB each) for automated sequential security analysis, independent error isolation, and unified CSV export.
+      </p>
+    </div>
+
+    <!-- Batch Dropzone -->
+    <div class="batch-dropzone" id="batchDropzone" onclick="document.getElementById('batchFileInput').click()">
+      <input type="file" id="batchFileInput" multiple accept=".apk" style="display: none;" onchange="handleBatchFileSelect(event)">
+      <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">📦</div>
+      <h4 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">
+        Drag & Drop Multiple APKs here or <span style="color: #2563eb;">Browse Files</span>
+      </h4>
+      <p style="font-size: 0.85rem; color: #64748b; margin: 0;">
+        Supported: .apk format • Max 10 files per batch • Max 60MB per APK
+      </p>
+    </div>
+
+    <!-- Batch Selected Files Queue -->
+    <div id="batchQueueCard" class="batch-queue-card" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e2e8f0;">
+        <div>
+          <strong style="color: #0f172a; font-size: 1rem;">Selected APK Queue</strong>
+          <span id="batchQueueCount" style="font-size: 0.85rem; color: #64748b; margin-left: 0.5rem;">(0 files)</span>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <button class="btn-contact" style="color: #ef4444; border-color: #fca5a5; padding: 0.35rem 0.85rem; font-size: 0.8rem;" onclick="clearBatchQueue()">
+            Clear All
+          </button>
+          <button id="btnStartBatch" class="btn-lime" style="padding: 0.45rem 1.25rem; font-size: 0.88rem;" onclick="startBatchScan()">
+            Start Batch Analysis ➔
+          </button>
+        </div>
+      </div>
+      <div id="batchQueueList"></div>
+    </div>
+
+    <!-- Live Batch Progress Banner -->
+    <div id="batchProgressBanner" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 1.5rem; margin-top: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div style="width: 20px; height: 20px; border: 3px solid #2563eb; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+          <strong id="batchProgressText" style="color: #1e40af; font-size: 0.95rem;">Processing batch...</strong>
+        </div>
+        <span id="batchProgressPercent" style="font-weight: 700; color: #1e40af; font-family: monospace;">0%</span>
+      </div>
+      <div style="width: 100%; height: 8px; background: #dbeafe; border-radius: 9999px; overflow: hidden;">
+        <div id="batchProgressBar" style="width: 0%; height: 100%; background: #2563eb; transition: width 0.3s ease;"></div>
+      </div>
+    </div>
+
+    <!-- Batch Results Container -->
+    <div id="batchResultsContainer" style="display: none; margin-top: 2rem;">
+      <!-- Metrics summary cards -->
+      <div class="sec-cards-grid" style="margin-bottom: 1.5rem;">
+        <div class="sec-card">
+          <div class="sc-label">Total Processed</div>
+          <div class="sc-value" id="batchTotalCount">0</div>
+          <div class="sc-sub">In current batch</div>
+        </div>
+        <div class="sec-card">
+          <div class="sc-label">Benign / Low Concern</div>
+          <div class="sc-value" id="batchBenignCount" style="color: #10b981;">0</div>
+          <div class="sc-sub">Safe to install</div>
+        </div>
+        <div class="sec-card">
+          <div class="sc-label">Needs Caution</div>
+          <div class="sc-value" id="batchCautionCount" style="color: #d97706;">0</div>
+          <div class="sc-sub">Elevated permissions</div>
+        </div>
+        <div class="sec-card">
+          <div class="sc-label">Malicious / High Risk</div>
+          <div class="sc-value" id="batchMaliciousCount" style="color: #ef4444;">0</div>
+          <div class="sc-sub">Malware indicators</div>
+        </div>
+      </div>
+
+      <!-- Action bar: Export CSV -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h4 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0;">Batch Scan Results</h4>
+        <a id="btnExportBatchCSV" href="#" class="btn-contact" style="color: #2563eb; border-color: #93c5fd; text-decoration: none; font-size: 0.85rem; padding: 0.45rem 1rem;">
+          📥 Export Batch CSV Summary
+        </a>
+      </div>
+
+      <!-- Table -->
+      <div style="overflow-x: auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>File Name</th>
+              <th>Size</th>
+              <th>ML Verdict</th>
+              <th>Likelihood</th>
+              <th>VirusTotal</th>
+              <th>Sensitive Perms</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="batchResultsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       SCAN HISTORY SECTION
+       ========================================= -->
+  <div class="content-section" id="historySection" style="padding-top: 3.5rem; border-top: 1px solid #e2e8f0; margin-top: 2rem;">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto 2.5rem;">
+      <div class="tag-welcome" style="color: #10b981; justify-content: center;">
+        <span class="circle-green" style="background: #10b981; box-shadow: 0 0 10px #10b981;"></span>
+        Persistent Audit Storage & Threat Intelligence
+      </div>
+      <h2 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">Scan History & Reports</h2>
+      <p style="font-size: 0.95rem; color: #64748b; line-height: 1.6;">
+        Review previous scans, search by package name or SHA-256 hash, and download PDF or HTML audits with full database rehydration.
+      </p>
+    </div>
+
+    <!-- History Statistics Cards -->
+    <div class="sec-cards-grid" style="margin-bottom: 1.5rem;">
+      <div class="sec-card">
+        <div class="sc-label">Total Recorded Scans</div>
+        <div class="sc-value" id="histStatTotal">0</div>
+        <div class="sc-sub">Persistent in SQLite</div>
+      </div>
+      <div class="sec-card">
+        <div class="sc-label">Low Concern</div>
+        <div class="sc-value" id="histStatSafe" style="color: #10b981;">0</div>
+        <div class="sc-sub">Classified Benign</div>
+      </div>
+      <div class="sec-card">
+        <div class="sc-label">Needs Caution</div>
+        <div class="sc-value" id="histStatCaution" style="color: #d97706;">0</div>
+        <div class="sc-sub">Moderate risk profile</div>
+      </div>
+      <div class="sec-card">
+        <div class="sc-label">High Risk</div>
+        <div class="sc-value" id="histStatMalicious" style="color: #ef4444;">0</div>
+        <div class="sc-sub">Malware detected</div>
+      </div>
+    </div>
+
+    <!-- Search and Filters Controls -->
+    <div class="history-controls">
+      <div style="display: flex; gap: 0.75rem; flex: 1; max-width: 500px;">
+        <input type="text" id="histSearchInput" class="search-input" style="flex: 1;" placeholder="Search by filename, package, or SHA-256..." oninput="debounceHistorySearch()">
+        <button class="btn-contact" style="color: #2563eb; border-color: #bfdbfe; padding: 0.5rem 1rem;" onclick="loadScanHistory(1)">Search</button>
+      </div>
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <select id="histFilterVerdict" style="padding: 0.5rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 9999px; font-size: 0.85rem; background: #fff; color: #334155;" onchange="loadScanHistory(1)">
+          <option value="ALL">All Verdicts</option>
+          <option value="LIKELY_SAFE">Low Concern (Benign)</option>
+          <option value="NEEDS_CAUTION">Needs Caution</option>
+          <option value="HIGH_RISK">High Risk (Malicious)</option>
+        </select>
+        <button class="btn-contact" style="padding: 0.5rem 0.85rem; font-size: 0.85rem;" onclick="refreshHistory()">
+          🔄 Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- History Table -->
+    <div style="overflow-x: auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Date / Time (UTC)</th>
+            <th>File Name & Package</th>
+            <th>Verdict</th>
+            <th>Risk Likelihood</th>
+            <th>VirusTotal</th>
+            <th>Type</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="histTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="pagination-bar">
+      <button id="btnHistPrev" class="btn-contact" style="padding: 0.4rem 1rem; font-size: 0.85rem;" onclick="histPrevPage()">
+        ← Previous
+      </button>
+      <span id="histPageIndicator" style="font-size: 0.85rem; color: #64748b; font-weight: 600;">Page 1 of 1</span>
+      <button id="btnHistNext" class="btn-contact" style="padding: 0.4rem 1rem; font-size: 0.85rem;" onclick="histNextPage()">
+        Next →
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Scan Details Modal -->
+  <div id="scanDetailsModal" class="app-modal-backdrop" onclick="handleDetailModalBackdrop(event)">
+    <div class="app-modal-card" style="padding: 2rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;">
+        <div>
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.25rem;" id="modalApkName">APK Scan Audit Details</h3>
+          <p style="font-size: 0.82rem; color: #64748b; margin: 0;" id="modalScanMeta">Scan ID: -</p>
+        </div>
+        <button onclick="closeDetailsModal()" style="background: none; border: none; font-size: 1.5rem; color: #94a3b8; cursor: pointer;">&times;</button>
+      </div>
+
+      <div class="res-grid-2" style="margin-bottom: 1.5rem;">
+        <div class="res-card">
+          <h4>📱 Application Profile</h4>
+          <div class="meta-row"><span class="meta-label">Package</span><span class="meta-value" id="modalPackage">-</span></div>
+          <div class="meta-row"><span class="meta-label">App Name</span><span class="meta-value" id="modalAppName">-</span></div>
+          <div class="meta-row"><span class="meta-label">File Size</span><span class="meta-value" id="modalFileSize">-</span></div>
+          <div class="meta-row"><span class="meta-label">SHA-256</span><span class="meta-value" id="modalSha256" style="font-size: 0.72rem;">-</span></div>
+          <div class="meta-row"><span class="meta-label">Permissions</span><span class="meta-value" id="modalPermCount">-</span></div>
+        </div>
+
+        <div class="res-card">
+          <h4>🛡️ Verdict & Intelligence</h4>
+          <div class="meta-row"><span class="meta-label">ML Verdict</span><span class="meta-value" id="modalVerdict">-</span></div>
+          <div class="meta-row"><span class="meta-label">Malware Likelihood</span><span class="meta-value" id="modalMalwareLikelihood">-</span></div>
+          <div class="meta-row"><span class="meta-label">Confidence</span><span class="meta-value" id="modalConfidence">-</span></div>
+          <div class="meta-row"><span class="meta-label">VirusTotal Consensus</span><span class="meta-value" id="modalVirusTotal">-</span></div>
+          <div class="meta-row"><span class="meta-label">Scan Type</span><span class="meta-value" id="modalScanType">-</span></div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 1.25rem;">
+        <div style="display: flex; gap: 0.75rem;">
+          <a id="modalDownloadPdfBtn" href="#" target="_blank" class="btn-download-pdf" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+            📄 PDF Report
+          </a>
+          <a id="modalDownloadHtmlBtn" href="#" target="_blank" class="btn-download-html" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+            🌐 HTML Report
+          </a>
+        </div>
+        <button id="modalLoadDashboardBtn" class="btn-lime" style="padding: 0.55rem 1.25rem; font-size: 0.88rem;" onclick="loadModalScanIntoDashboard()">
+          Open in Full Security Dashboard ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Keyframe Spin Animation -->
   <style>
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -1925,6 +2408,15 @@
 
   <!-- JavaScript Application Logic -->
   <script>
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
     let currentAnalysisData = null;
     let allPermissionsList = [];
     let currentPermFilter = 'ALL';
@@ -1985,6 +2477,24 @@
       if (e) e.preventDefault();
       document.getElementById('phoneDropzone').scrollIntoView({ behavior: 'smooth' });
       apkFileInput.click();
+    }
+
+    function navBatch(e) {
+      if (e) e.preventDefault();
+      const el = document.getElementById('batchSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      updateNavActive('navLinkBatch');
+      document.title = 'APKDefender | Batch APK Scanner';
+    }
+
+    function navHistory(e) {
+      if (e) e.preventDefault();
+      const el = document.getElementById('historySection');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      updateNavActive('navLinkHistory');
+      document.title = 'APKDefender | Scan History';
+      loadHistoryStats();
+      loadScanHistory(1);
     }
 
     // Modal Helpers
@@ -2256,6 +2766,65 @@
       }
 
       // 3. TAB 1: Overview Cards
+      // VirusTotal Threat Intelligence Card
+      const vt = data.virustotal || {};
+      const vtPill = document.getElementById('vtStatusPill');
+      const vtText = document.getElementById('vtSummaryText');
+      const vtRatio = document.getElementById('vtDetectionRatio');
+      const vtLink = document.getElementById('vtPermalinkBtn');
+      const vtBadge = document.getElementById('vtIconBadge');
+
+      if (vt.status === 'found') {
+        const positives = vt.positives || 0;
+        const total = vt.total || 0;
+        vtRatio.innerText = `${positives} / ${total}`;
+        if (positives > 0) {
+          vtPill.className = 'perm-badge vt-pill-malicious';
+          vtPill.innerText = `${positives} Detections`;
+          vtText.innerText = `${positives} of ${total} security vendors flagged this APK hash as malicious.`;
+          vtBadge.style.background = '#fee2e2';
+        } else {
+          vtPill.className = 'perm-badge vt-pill-clean';
+          vtPill.innerText = '0 Clean Vendors';
+          vtText.innerText = `Zero of ${total} security vendors flagged this APK hash as malicious.`;
+          vtBadge.style.background = '#dcfce7';
+        }
+        if (vt.permalink) {
+          vtLink.href = vt.permalink;
+          vtLink.style.display = 'inline-flex';
+        } else {
+          vtLink.style.display = 'none';
+        }
+      } else if (vt.status === 'not_found') {
+        vtRatio.innerText = '0 / 0';
+        vtPill.className = 'perm-badge vt-pill-neutral';
+        vtPill.innerText = 'Not Found in VirusTotal';
+        vtText.innerText = 'This file hash was not found in VirusTotal database. This is normal for unique/new apps and does not mean it is safe.';
+        vtLink.style.display = 'none';
+        vtBadge.style.background = '#f1f5f9';
+      } else if (vt.status === 'rate_limited') {
+        vtRatio.innerText = 'N/A';
+        vtPill.className = 'perm-badge vt-pill-neutral';
+        vtPill.innerText = 'Rate Limited (429)';
+        vtText.innerText = 'VirusTotal public API rate limit (4 requests/min) exceeded. Please retry in a few moments.';
+        vtLink.style.display = 'none';
+        vtBadge.style.background = '#fef3c7';
+      } else if (vt.status === 'api_key_missing') {
+        vtRatio.innerText = 'N/A';
+        vtPill.className = 'perm-badge vt-pill-neutral';
+        vtPill.innerText = 'API Key Not Set';
+        vtText.innerText = 'Set VIRUSTOTAL_API_KEY in your .env file to enable automated multi-vendor hash reputation checks.';
+        vtLink.style.display = 'none';
+        vtBadge.style.background = '#f1f5f9';
+      } else {
+        vtRatio.innerText = 'N/A';
+        vtPill.className = 'perm-badge vt-pill-neutral';
+        vtPill.innerText = vt.status_label || 'Unavailable';
+        vtText.innerText = vt.summary || 'VirusTotal threat reputation check was skipped or encountered an error.';
+        vtLink.style.display = 'none';
+        vtBadge.style.background = '#f1f5f9';
+      }
+
       const displayVerdict = vLevel === 'HIGH_RISK' ? 'HIGH RISK' : (vLevel === 'NEEDS_CAUTION' ? 'NEEDS CAUTION' : 'LOW CONCERN');
       document.getElementById('cardMalwareLikelihood').innerText = malwarePct + '%';
       document.getElementById('cardMalwareLikelihood').style.color = (vLevel === 'HIGH_RISK') ? '#ef4444' : ((vLevel === 'NEEDS_CAUTION') ? '#d97706' : '#10b981');
@@ -2312,6 +2881,71 @@
       }
 
       // 4. TAB 2: Permissions
+      // Smart 5-Category Breakdown
+      const sp = permRes.smart_categories || {};
+      document.getElementById('spCountHighRisk').innerText = (sp.high_risk && sp.high_risk.count !== undefined) ? sp.high_risk.count : 0;
+      document.getElementById('spCountMedRisk').innerText = (sp.medium_risk && sp.medium_risk.count !== undefined) ? sp.medium_risk.count : 0;
+      document.getElementById('spCountLowRisk').innerText = (sp.low_risk && sp.low_risk.count !== undefined) ? sp.low_risk.count : 0;
+      document.getElementById('spCountContext').innerText = (sp.context_dependent && sp.context_dependent.count !== undefined) ? sp.context_dependent.count : 0;
+      document.getElementById('spCountUnclassified').innerText = (sp.unclassified && sp.unclassified.count !== undefined) ? sp.unclassified.count : 0;
+
+      // Legitimate Context Alert
+      const ctxAlertBox = document.getElementById('permContextAlertBox');
+      const ctxAlertText = document.getElementById('permContextAlertText');
+      if (permRes.context_evaluation && permRes.context_evaluation.legitimate_context_detected) {
+        ctxAlertBox.style.display = 'block';
+        ctxAlertText.innerText = permRes.context_evaluation.explanation || 'Legitimate app context recognized for sensitive permissions.';
+      } else {
+        ctxAlertBox.style.display = 'none';
+      }
+
+      // Suspicious Compound Combinations Alert
+      const comboAlertBox = document.getElementById('permCombinationsAlertBox');
+      const comboList = document.getElementById('permCombinationsList');
+      const comboIcon = document.getElementById('permCombinationsIcon');
+      const comboTitle = document.getElementById('permCombinationsTitle');
+      const combos = permRes.suspicious_combinations || permRes.compound_risks || [];
+
+      if (combos && combos.length > 0) {
+        if (comboAlertBox) {
+          comboAlertBox.style.display = 'block';
+          comboAlertBox.style.background = '#fef2f2';
+          comboAlertBox.style.borderColor = '#fecaca';
+        }
+        if (comboIcon) comboIcon.innerText = '⚠️';
+        if (comboTitle) {
+          comboTitle.innerText = 'Suspicious Permission Combinations Detected';
+          comboTitle.style.color = '#b91c1c';
+        }
+        if (comboList) {
+          comboList.innerHTML = '';
+          combos.forEach(c => {
+            const ruleName = (c && (c.rule_name || c.name || c.title || c.combination)) ? String(c.rule_name || c.name || c.title || c.combination) : 'Suspicious Combination';
+            const severity = (c && (c.severity || c.risk_level)) ? String(c.severity || c.risk_level).toUpperCase() : 'HIGH';
+            const explanation = (c && (c.explanation || c.description || c.investigation_signal)) ? String(c.explanation || c.description || c.investigation_signal) : 'Elevated capability combination detected.';
+            
+            const div = document.createElement('div');
+            div.style.cssText = 'padding: 0.5rem 0.75rem; background: #ffffff; border: 1px solid #fecaca; border-radius: 8px; margin-bottom: 0.4rem; font-size: 0.83rem;';
+            div.innerHTML = `<strong style="color: #b91c1c;">${escapeHtml(ruleName)} [${escapeHtml(severity)}]:</strong> <span style="color: #450a0a;">${escapeHtml(explanation)}</span>`;
+            comboList.appendChild(div);
+          });
+        }
+      } else {
+        if (comboAlertBox) {
+          comboAlertBox.style.display = 'block';
+          comboAlertBox.style.background = '#f0fdf4';
+          comboAlertBox.style.borderColor = '#bbf7d0';
+        }
+        if (comboIcon) comboIcon.innerText = '✓';
+        if (comboTitle) {
+          comboTitle.innerText = 'Permission Combinations Evaluated';
+          comboTitle.style.color = '#15803d';
+        }
+        if (comboList) {
+          comboList.innerHTML = '<div style="padding: 0.4rem 0.6rem; color: #166534; font-size: 0.83rem;">No suspicious permission combinations detected.</div>';
+        }
+      }
+
       document.getElementById('pCountCrit').innerText = permSum.critical_count || 0;
       document.getElementById('pPctCrit').innerText = `${permDist.critical_pct || 0}% of declared`;
       document.getElementById('pCountHigh').innerText = permSum.high_count || 0;
@@ -2385,23 +3019,28 @@
       document.getElementById('indMinSDK').innerText = meta.min_sdk || '-';
 
       const compoundBox = document.getElementById('indCompoundRisks');
-      compoundBox.innerHTML = '';
-      const cRisks = permRes.compound_risks || [];
-      if (cRisks.length) {
-        cRisks.forEach(cr => {
-          const div = document.createElement('div');
-          div.style.cssText = 'background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.5rem;';
-          div.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <strong style="color: #b91c1c; font-size: 0.88rem;">${cr.name}</strong>
-              <span class="perm-badge badge-crit">${cr.severity}</span>
-            </div>
-            <p style="font-size: 0.8rem; color: #475569; margin-top: 0.25rem;">${cr.description}</p>
-          `;
-          compoundBox.appendChild(div);
-        });
-      } else {
-        compoundBox.innerHTML = '<p style="color: #64748b; font-size: 0.85rem;">No dangerous compound permission patterns detected.</p>';
+      if (compoundBox) {
+        compoundBox.innerHTML = '';
+        const cRisks = permRes.compound_risks || permRes.suspicious_combinations || [];
+        if (cRisks && cRisks.length > 0) {
+          cRisks.forEach(cr => {
+            const crName = (cr && (cr.name || cr.rule_name || cr.title || cr.combination)) ? String(cr.name || cr.rule_name || cr.title || cr.combination) : 'Suspicious Combination';
+            const crSev = (cr && (cr.severity || cr.risk_level)) ? String(cr.severity || cr.risk_level).toUpperCase() : 'HIGH';
+            const crDesc = (cr && (cr.description || cr.explanation || cr.investigation_signal)) ? String(cr.description || cr.explanation || cr.investigation_signal) : '';
+            const div = document.createElement('div');
+            div.style.cssText = 'background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.5rem;';
+            div.innerHTML = `
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="color: #b91c1c; font-size: 0.88rem;">${escapeHtml(crName)}</strong>
+                <span class="perm-badge badge-crit">${escapeHtml(crSev)}</span>
+              </div>
+              <p style="font-size: 0.8rem; color: #475569; margin-top: 0.25rem;">${escapeHtml(crDesc)}</p>
+            `;
+            compoundBox.appendChild(div);
+          });
+        } else {
+          compoundBox.innerHTML = '<p style="color: #64748b; font-size: 0.85rem;">No dangerous compound permission patterns detected.</p>';
+        }
       }
 
       // 7. TAB 5: AI Explanation
@@ -2559,6 +3198,462 @@
       apkFileInput.value = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // =========================================================================
+    // BATCH SCANNER CONTROLLER
+    // =========================================================================
+    let batchSelectedFiles = [];
+    const MAX_BATCH_FILES = 10;
+    const MAX_FILE_SIZE_BYTES = 60 * 1024 * 1024; // 60MB
+
+    const batchDropzone = document.getElementById('batchDropzone');
+    if (batchDropzone) {
+      batchDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        batchDropzone.classList.add('dragover');
+      });
+      batchDropzone.addEventListener('dragleave', () => {
+        batchDropzone.classList.remove('dragover');
+      });
+      batchDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        batchDropzone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+          addBatchFiles(Array.from(e.dataTransfer.files));
+        }
+      });
+    }
+
+    function handleBatchFileSelect(e) {
+      if (e.target.files && e.target.files.length) {
+        addBatchFiles(Array.from(e.target.files));
+      }
+    }
+
+    function addBatchFiles(files) {
+      const apkFiles = files.filter(f => f.name.toLowerCase().endsWith('.apk'));
+      if (apkFiles.length === 0) {
+        alert('Please select files with the .apk extension.');
+        return;
+      }
+
+      for (const file of apkFiles) {
+        if (batchSelectedFiles.length >= MAX_BATCH_FILES) {
+          alert(`Maximum batch limit of ${MAX_BATCH_FILES} files reached.`);
+          break;
+        }
+        // Avoid adding duplicate filenames in the same queue
+        if (!batchSelectedFiles.some(f => f.name === file.name && f.size === file.size)) {
+          batchSelectedFiles.push(file);
+        }
+      }
+
+      renderBatchQueue();
+    }
+
+    function removeBatchFile(index) {
+      batchSelectedFiles.splice(index, 1);
+      renderBatchQueue();
+    }
+
+    function clearBatchQueue() {
+      batchSelectedFiles = [];
+      renderBatchQueue();
+      const input = document.getElementById('batchFileInput');
+      if (input) input.value = '';
+    }
+
+    function renderBatchQueue() {
+      const queueCard = document.getElementById('batchQueueCard');
+      const queueList = document.getElementById('batchQueueList');
+      const countSpan = document.getElementById('batchQueueCount');
+
+      if (!queueCard || !queueList) return;
+
+      if (batchSelectedFiles.length === 0) {
+        queueCard.style.display = 'none';
+        return;
+      }
+
+      queueCard.style.display = 'block';
+      countSpan.innerText = `(${batchSelectedFiles.length} / ${MAX_BATCH_FILES} files)`;
+      queueList.innerHTML = '';
+
+      batchSelectedFiles.forEach((f, idx) => {
+        const sizeMb = (f.size / (1024 * 1024)).toFixed(2);
+        const isTooLarge = f.size > MAX_FILE_SIZE_BYTES;
+
+        const item = document.createElement('div');
+        item.className = 'batch-queue-item';
+        item.innerHTML = `
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span style="font-size: 1.25rem;">📱</span>
+            <div>
+              <div style="font-weight: 700; color: #0f172a; font-family: monospace;">${f.name}</div>
+              <div style="font-size: 0.78rem; color: ${isTooLarge ? '#ef4444' : '#64748b'};">
+                ${sizeMb} MB ${isTooLarge ? '⚠️ Exceeds 60MB limit' : ''}
+              </div>
+            </div>
+          </div>
+          <button style="background: none; border: none; color: #ef4444; font-size: 1.1rem; cursor: pointer; padding: 4px;" onclick="removeBatchFile(${idx})" title="Remove APK">&times;</button>
+        `;
+        queueList.appendChild(item);
+      });
+    }
+
+    async function startBatchScan() {
+      if (batchSelectedFiles.length === 0) {
+        alert('Please select at least one APK file.');
+        return;
+      }
+
+      // Check sizes
+      const oversized = batchSelectedFiles.filter(f => f.size > MAX_FILE_SIZE_BYTES);
+      if (oversized.length > 0) {
+        alert(`The following files exceed the 60MB limit and must be removed:\n` + oversized.map(f => f.name).join('\n'));
+        return;
+      }
+
+      const progressBanner = document.getElementById('batchProgressBanner');
+      const progressText = document.getElementById('batchProgressText');
+      const progressBar = document.getElementById('batchProgressBar');
+      const progressPct = document.getElementById('batchProgressPercent');
+      const resultsContainer = document.getElementById('batchResultsContainer');
+      const startBtn = document.getElementById('btnStartBatch');
+
+      progressBanner.style.display = 'block';
+      resultsContainer.style.display = 'none';
+      if (startBtn) startBtn.disabled = true;
+
+      // Simulated stepped progress
+      let currentProgress = 5;
+      progressBar.style.width = '5%';
+      progressPct.innerText = '5%';
+      progressText.innerText = `Starting batch analysis for ${batchSelectedFiles.length} APK files...`;
+
+      const simInterval = setInterval(() => {
+        if (currentProgress < 85) {
+          currentProgress += Math.floor(Math.random() * 8) + 2;
+          if (currentProgress > 85) currentProgress = 85;
+          progressBar.style.width = `${currentProgress}%`;
+          progressPct.innerText = `${currentProgress}%`;
+          progressText.innerText = `Extracting static bytecode and analyzing permissions (${currentProgress}%)...`;
+        }
+      }, 700);
+
+      const formData = new FormData();
+      batchSelectedFiles.forEach(f => {
+        formData.append('files', f);
+      });
+
+      try {
+        const response = await fetch('/api/analyze/batch', {
+          method: 'POST',
+          body: formData
+        });
+
+        clearInterval(simInterval);
+
+        if (!response.ok) {
+          const errData = await response.json();
+          throw new Error(errData.detail || 'Batch analysis failed.');
+        }
+
+        const data = await response.json();
+        progressBar.style.width = '100%';
+        progressPct.innerText = '100%';
+        progressText.innerText = `Batch analysis completed successfully! (${data.processed_count} files processed)`;
+
+        renderBatchResults(data);
+        loadHistoryStats();
+        loadScanHistory(1);
+
+      } catch (err) {
+        clearInterval(simInterval);
+        progressBar.style.backgroundColor = '#ef4444';
+        progressText.innerText = 'Batch Scan Error: ' + err.message;
+        alert('Batch scan error: ' + err.message);
+      } finally {
+        if (startBtn) startBtn.disabled = false;
+        setTimeout(() => {
+          progressBanner.style.display = 'none';
+          progressBar.style.backgroundColor = '#2563eb';
+        }, 3500);
+      }
+    }
+
+    function renderBatchResults(data) {
+      const container = document.getElementById('batchResultsContainer');
+      const tbody = document.getElementById('batchResultsTableBody');
+      const csvBtn = document.getElementById('btnExportBatchCSV');
+
+      if (!container || !tbody) return;
+
+      container.style.display = 'block';
+      container.scrollIntoView({ behavior: 'smooth' });
+
+      // Summary counts
+      document.getElementById('batchTotalCount').innerText = data.total_files || data.processed_count || 0;
+      document.getElementById('batchBenignCount').innerText = data.benign_count || 0;
+      document.getElementById('batchCautionCount').innerText = data.caution_count || 0;
+      document.getElementById('batchMaliciousCount').innerText = data.malicious_count || 0;
+
+      // Set CSV link
+      if (csvBtn) {
+        csvBtn.href = `/api/analyze/batch/${data.batch_id}/csv`;
+      }
+
+      tbody.innerHTML = '';
+      (data.results || []).forEach(item => {
+        const tr = document.createElement('tr');
+        const vLevel = item.verdict_level || 'UNKNOWN';
+        const vBadge = item.verdict_badge || '🟢 LIKELY SAFE';
+        const meta = item.apk_metadata || {};
+        const permSum = item.permission_analysis ? item.permission_analysis.summary : {};
+        const vt = item.virustotal || {};
+
+        let badgeClass = 'badge-low';
+        if (vLevel === 'HIGH_RISK' || item.prediction === 'MALICIOUS') badgeClass = 'badge-crit';
+        else if (vLevel === 'NEEDS_CAUTION') badgeClass = 'badge-med';
+        else if (item.status === 'failed') badgeClass = 'badge-crit';
+
+        const sizeStr = meta.file_size_human || 'N/A';
+        const likelihoodStr = item.status === 'failed' ? 'Failed' : `${item.malware_likelihood_percentage || 0}%`;
+        const vtStr = vt.detection_ratio || 'N/A';
+        const sensPerms = permSum.high_risk_count !== undefined ? permSum.high_risk_count : ((permSum.critical_count || 0) + (permSum.high_count || 0));
+
+        tr.innerHTML = `
+          <td>
+            <div style="font-weight: 700; font-family: monospace;">${item.filename}</div>
+            <div style="font-size: 0.72rem; color: #64748b;">${meta.package_name || item.error_message || ''}</div>
+          </td>
+          <td>${sizeStr}</td>
+          <td><span class="perm-badge ${badgeClass}">${item.status === 'failed' ? 'ERROR' : item.verdict_title || item.prediction}</span></td>
+          <td style="font-weight: 700; font-family: 'JetBrains Mono', monospace;">${likelihoodStr}</td>
+          <td style="font-family: 'JetBrains Mono', monospace;">${vtStr}</td>
+          <td>${sensPerms}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            ${item.status === 'completed' ? `
+              <button class="btn-contact" style="padding: 0.25rem 0.65rem; font-size: 0.75rem; margin-right: 0.35rem;" onclick="viewScanDetails('${item.report_id}')">Audit</button>
+              <a href="/api/report/${item.report_id}/html" target="_blank" class="btn-contact" style="padding: 0.25rem 0.65rem; font-size: 0.75rem; text-decoration: none; margin-right: 0.35rem;">HTML</a>
+              <a href="/api/report/${item.report_id}/pdf" target="_blank" class="btn-contact" style="padding: 0.25rem 0.65rem; font-size: 0.75rem; text-decoration: none;">PDF</a>
+            ` : `<span style="color: #ef4444; font-size: 0.78rem;">${item.error_message || 'Scan Failed'}</span>`}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // SCAN HISTORY CONTROLLER
+    // =========================================================================
+    let currentHistPage = 1;
+    let totalHistPages = 1;
+    let histSearchTimer = null;
+    let modalSelectedScanData = null;
+
+    async function loadHistoryStats() {
+      try {
+        const res = await fetch('/api/history/stats');
+        if (!res.ok) return;
+        const stats = await res.json();
+        const totalEl = document.getElementById('histStatTotal');
+        const safeEl = document.getElementById('histStatSafe');
+        const cautionEl = document.getElementById('histStatCaution');
+        const malEl = document.getElementById('histStatMalicious');
+
+        if (totalEl) totalEl.innerText = stats.total_scans || 0;
+        if (safeEl) safeEl.innerText = stats.likely_safe || 0;
+        if (cautionEl) cautionEl.innerText = stats.needs_caution || 0;
+        if (malEl) malEl.innerText = stats.high_risk || 0;
+      } catch (e) {
+        console.warn('Failed to load history stats:', e);
+      }
+    }
+
+    async function loadScanHistory(page = 1) {
+      currentHistPage = page;
+      const searchInput = document.getElementById('histSearchInput');
+      const filterSelect = document.getElementById('histFilterVerdict');
+      const tbody = document.getElementById('histTableBody');
+      const pageIndicator = document.getElementById('histPageIndicator');
+      const prevBtn = document.getElementById('btnHistPrev');
+      const nextBtn = document.getElementById('btnHistNext');
+
+      const q = searchInput ? searchInput.value.trim() : '';
+      const verdict = filterSelect ? filterSelect.value : 'ALL';
+
+      let url = `/api/history?page=${currentHistPage}&page_size=15`;
+      if (verdict && verdict !== 'ALL') {
+        url += `&verdict_level=${verdict}`;
+      }
+
+      if (q.length > 0) {
+        url = `/api/history/search?q=${encodeURIComponent(q)}&limit=50`;
+      }
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Failed to retrieve history');
+        const data = await res.json();
+
+        const items = data.items || [];
+        totalHistPages = data.total_pages || 1;
+
+        if (tbody) {
+          tbody.innerHTML = '';
+          if (items.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #64748b; padding: 2rem;">No scan records found matching the criteria.</td></tr>`;
+          } else {
+            items.forEach(item => {
+              const tr = document.createElement('tr');
+              const vLevel = item.verdict_level || 'UNKNOWN';
+              let badgeClass = 'badge-low';
+              if (vLevel === 'HIGH_RISK' || item.prediction === 'MALICIOUS') badgeClass = 'badge-crit';
+              else if (vLevel === 'NEEDS_CAUTION') badgeClass = 'badge-med';
+              else if (item.status === 'failed') badgeClass = 'badge-crit';
+
+              const vt = item.virustotal || {};
+              const vtStr = vt.detection_ratio || 'N/A';
+              const dateStr = (item.scan_timestamp || '').replace('T', ' ').substring(0, 19);
+
+              tr.innerHTML = `
+                <td style="font-size: 0.8rem; color: #64748b; white-space: nowrap;">${dateStr}</td>
+                <td>
+                  <div style="font-weight: 700; font-family: monospace;">${item.filename}</div>
+                  <div style="font-size: 0.72rem; color: #64748b;">${item.package_name || '-'}</div>
+                </td>
+                <td><span class="perm-badge ${badgeClass}">${item.verdict_title || item.prediction}</span></td>
+                <td style="font-weight: 700; font-family: 'JetBrains Mono', monospace;">${item.risk_score_percentage || 0}%</td>
+                <td style="font-family: 'JetBrains Mono', monospace;">${vtStr}</td>
+                <td><span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #64748b;">${item.scan_type || 'single'}</span></td>
+                <td style="text-align: right; white-space: nowrap;">
+                  <button class="btn-contact" style="padding: 0.25rem 0.65rem; font-size: 0.75rem; margin-right: 0.35rem;" onclick="viewScanDetails('${item.scan_id}')">View</button>
+                  <a href="/api/report/${item.scan_id}/html" target="_blank" class="btn-contact" style="padding: 0.25rem 0.65rem; font-size: 0.75rem; text-decoration: none; margin-right: 0.35rem;">HTML</a>
+                  <a href="/api/report/${item.scan_id}/pdf" target="_blank" class="btn-contact" style="padding: 0.25rem 0.65rem; font-size: 0.75rem; text-decoration: none; margin-right: 0.35rem;">PDF</a>
+                  <button class="btn-contact" style="padding: 0.25rem 0.55rem; font-size: 0.75rem; color: #ef4444; border-color: #fca5a5;" onclick="deleteScan('${item.scan_id}')" title="Delete record">🗑️</button>
+                </td>
+              `;
+              tbody.appendChild(tr);
+            });
+          }
+        }
+
+        if (pageIndicator) pageIndicator.innerText = `Page ${currentHistPage} of ${totalHistPages}`;
+        if (prevBtn) prevBtn.disabled = currentHistPage <= 1;
+        if (nextBtn) nextBtn.disabled = currentHistPage >= totalHistPages;
+
+      } catch (err) {
+        console.error('History fetch error:', err);
+      }
+    }
+
+    function debounceHistorySearch() {
+      if (histSearchTimer) clearTimeout(histSearchTimer);
+      histSearchTimer = setTimeout(() => {
+        loadScanHistory(1);
+      }, 350);
+    }
+
+    function histPrevPage() {
+      if (currentHistPage > 1) {
+        loadScanHistory(currentHistPage - 1);
+      }
+    }
+
+    function histNextPage() {
+      if (currentHistPage < totalHistPages) {
+        loadScanHistory(currentHistPage + 1);
+      }
+    }
+
+    function refreshHistory() {
+      const searchInput = document.getElementById('histSearchInput');
+      const filterSelect = document.getElementById('histFilterVerdict');
+      if (searchInput) searchInput.value = '';
+      if (filterSelect) filterSelect.value = 'ALL';
+      loadHistoryStats();
+      loadScanHistory(1);
+    }
+
+    async function deleteScan(scanId) {
+      if (!confirm(`Are you sure you want to delete scan record '${scanId}'?`)) return;
+
+      try {
+        const res = await fetch(`/api/history/${scanId}`, { method: 'DELETE' });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || 'Delete failed');
+        }
+        loadHistoryStats();
+        loadScanHistory(currentHistPage);
+      } catch (e) {
+        alert('Failed to delete scan: ' + e.message);
+      }
+    }
+
+    async function viewScanDetails(scanId) {
+      try {
+        const res = await fetch(`/api/history/${scanId}`);
+        if (!res.ok) throw new Error('Scan record not found');
+        const data = await res.json();
+        modalSelectedScanData = data;
+
+        const modal = document.getElementById('scanDetailsModal');
+        const meta = data.apk_metadata || {};
+        const vt = data.virustotal || {};
+        const permSum = data.permission_analysis ? data.permission_analysis.summary : {};
+
+        document.getElementById('modalApkName').innerText = data.filename || 'APK Audit Details';
+        document.getElementById('modalScanMeta').innerText = `Scan ID: ${scanId} • Type: ${data.scan_type || 'single'}`;
+        document.getElementById('modalPackage').innerText = meta.package_name || data.package_name || 'N/A';
+        document.getElementById('modalAppName').innerText = meta.app_name || data.app_name || 'N/A';
+        document.getElementById('modalFileSize').innerText = meta.file_size_human || data.file_size_human || 'N/A';
+        document.getElementById('modalSha256').innerText = meta.sha256 || data.sha256 || 'N/A';
+        document.getElementById('modalPermCount').innerText = `${permSum.total || data.total_permissions || 0} declared (${permSum.high_risk_count !== undefined ? permSum.high_risk_count : (data.sensitive_permissions_count || 0)} sensitive)`;
+
+        document.getElementById('modalVerdict').innerText = data.verdict_title || data.prediction || 'N/A';
+        document.getElementById('modalMalwareLikelihood').innerText = `${data.malware_likelihood_percentage !== undefined ? data.malware_likelihood_percentage : data.risk_score_percentage}%`;
+        document.getElementById('modalConfidence').innerText = `${data.model_confidence_percentage || 100}%`;
+        document.getElementById('modalVirusTotal').innerText = vt.detection_ratio || 'N/A';
+        document.getElementById('modalScanType').innerText = data.scan_type || 'single';
+
+        document.getElementById('modalDownloadPdfBtn').href = `/api/report/${scanId}/pdf`;
+        document.getElementById('modalDownloadHtmlBtn').href = `/api/report/${scanId}/html`;
+
+        if (modal) modal.style.display = 'flex';
+
+      } catch (e) {
+        alert('Could not retrieve scan details: ' + e.message);
+      }
+    }
+
+    function closeDetailsModal() {
+      const modal = document.getElementById('scanDetailsModal');
+      if (modal) modal.style.display = 'none';
+      modalSelectedScanData = null;
+    }
+
+    function handleDetailModalBackdrop(e) {
+      if (e.target.id === 'scanDetailsModal') {
+        closeDetailsModal();
+      }
+    }
+
+    function loadModalScanIntoDashboard() {
+      if (modalSelectedScanData) {
+        currentAnalysisData = modalSelectedScanData;
+        renderDashboard(modalSelectedScanData);
+        closeDetailsModal();
+        resultsView.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Auto-load history stats on page initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      loadHistoryStats();
+      loadScanHistory(1);
+    });
   </script>
 </body>
 </html>

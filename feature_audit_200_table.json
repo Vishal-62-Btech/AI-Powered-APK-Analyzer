@@ -1,0 +1,1802 @@
+[
+  {
+    "index": 0,
+    "feature_name": "NET",
+    "clean_name": "NET",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 1,
+    "feature_name": "AIX",
+    "clean_name": "AIX",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 2,
+    "feature_name": "URLConnection:getInputStream",
+    "clean_name": "URLConnection:getInputStream",
+    "category": "API Call",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method References (Class:Method)"
+  },
+  {
+    "index": 3,
+    "feature_name": "File:mkdir",
+    "clean_name": "File:mkdir",
+    "category": "API Call",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method References (Class:Method)"
+  },
+  {
+    "index": 4,
+    "feature_name": "Bentley/Intergraph",
+    "clean_name": "Bentley/Intergraph",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 5,
+    "feature_name": "ContentResolver:delete",
+    "clean_name": "ContentResolver:delete",
+    "category": "API Call",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method References (Class:Method)"
+  },
+  {
+    "index": 6,
+    "feature_name": "VIEW",
+    "clean_name": "VIEW",
+    "category": "Other Constant / Log Artifact",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / DroidBox Logcat Artifact"
+  },
+  {
+    "index": 7,
+    "feature_name": "Maple",
+    "clean_name": "Maple",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 8,
+    "feature_name": "ANIMATION",
+    "clean_name": "ANIMATION",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 9,
+    "feature_name": "act=android.intent.action.VIEW dat=",
+    "clean_name": "act=android.intent.action.VIEW dat=",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 10,
+    "feature_name": "SPEECH",
+    "clean_name": "SPEECH",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 11,
+    "feature_name": "num_files",
+    "clean_name": "num_files",
+    "category": "Structural / Statistical Metric",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest / Zipfile / DEX Structure Analysis"
+  },
+  {
+    "index": 12,
+    "feature_name": "TextScriptMatch",
+    "clean_name": "TextScriptMatch",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 13,
+    "feature_name": "com.google.android.c2dm.intent.RETRY",
+    "clean_name": "com.google.android.c2dm.intent.RETRY",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 14,
+    "feature_name": "Embedded",
+    "clean_name": "Embedded",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 15,
+    "feature_name": "PE32",
+    "clean_name": "PE32",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 16,
+    "feature_name": "8086",
+    "clean_name": "8086",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 17,
+    "feature_name": "SysEx",
+    "clean_name": "SysEx",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 18,
+    "feature_name": "ContentResolver:query",
+    "clean_name": "ContentResolver:query",
+    "category": "API Call",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method References (Class:Method)"
+  },
+  {
+    "index": 19,
+    "feature_name": "android.intent.action.DIAL",
+    "clean_name": "android.intent.action.DIAL",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 20,
+    "feature_name": "data",
+    "clean_name": "data",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 21,
+    "feature_name": "android.intent.action.PICK_ACTIVITY",
+    "clean_name": "android.intent.action.PICK_ACTIVITY",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 22,
+    "feature_name": "Pascal",
+    "clean_name": "Pascal",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 23,
+    "feature_name": "android.intent.action.PICK",
+    "clean_name": "android.intent.action.PICK",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 24,
+    "feature_name": "Context:getApplicationInfo",
+    "clean_name": "Context:getApplicationInfo",
+    "category": "API Call",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method References (Class:Method)"
+  },
+  {
+    "index": 25,
+    "feature_name": "LOCATION",
+    "clean_name": "LOCATION",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 26,
+    "feature_name": "num_intent_const_other",
+    "clean_name": "num_intent_const_other",
+    "category": "Structural / Statistical Metric",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest / Zipfile / DEX Structure Analysis"
+  },
+  {
+    "index": 27,
+    "feature_name": "INPUTMETHODSERVICE",
+    "clean_name": "INPUTMETHODSERVICE",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 28,
+    "feature_name": "num_intent_const_android_intent",
+    "clean_name": "num_intent_const_android_intent",
+    "category": "Structural / Statistical Metric",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest / Zipfile / DEX Structure Analysis"
+  },
+  {
+    "index": 29,
+    "feature_name": "PHP",
+    "clean_name": "PHP",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 30,
+    "feature_name": "com.android.vending.BILLING",
+    "clean_name": "com.android.vending.BILLING",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 31,
+    "feature_name": "AL",
+    "clean_name": "AL",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 32,
+    "feature_name": "JAVA_REFLECTION",
+    "clean_name": "JAVA_REFLECTION",
+    "category": "Structural / Statistical Metric",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest / Zipfile / DEX Structure Analysis"
+  },
+  {
+    "index": 33,
+    "feature_name": "android.intent.extra.ringtone.PICKED_URI",
+    "clean_name": "android.intent.extra.ringtone.PICKED_URI",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 34,
+    "feature_name": "push_alm",
+    "clean_name": "push_alm",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 35,
+    "feature_name": "com.google.android.gms.measurement.AppMeasurementReceiver",
+    "clean_name": "com.google.android.gms.measurement.AppMeasurementReceiver",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 36,
+    "feature_name": "android.intent.extra.CC",
+    "clean_name": "android.intent.extra.CC",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 37,
+    "feature_name": "android.net.wifi.STATE_CHANGE",
+    "clean_name": "android.net.wifi.STATE_CHANGE",
+    "category": "Other Constant / Log Artifact",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / DroidBox Logcat Artifact"
+  },
+  {
+    "index": 38,
+    "feature_name": "ConnectivityManager:getActiveNetworkInfo",
+    "clean_name": "ConnectivityManager:getActiveNetworkInfo",
+    "category": "API Call",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method References (Class:Method)"
+  },
+  {
+    "index": 39,
+    "feature_name": "android.permission.ACCESS_LOCATION_EXTRA_COMMANDS",
+    "clean_name": "android.permission.ACCESS_LOCATION_EXTRA_COMMANDS",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 40,
+    "feature_name": "android.intent.extra.INTENT",
+    "clean_name": "android.intent.extra.INTENT",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 41,
+    "feature_name": "android.intent.action.REBOOT",
+    "clean_name": "android.intent.action.REBOOT",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 42,
+    "feature_name": "android.permission.WRITE_SMS",
+    "clean_name": "android.permission.WRITE_SMS",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 43,
+    "feature_name": "File:ListFiles",
+    "clean_name": "File:ListFiles",
+    "category": "API Call",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method References (Class:Method)"
+  },
+  {
+    "index": 44,
+    "feature_name": "android.permission.SEND_SMS",
+    "clean_name": "android.permission.SEND_SMS",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 45,
+    "feature_name": "Lcom/google/android/gms/ads/internal/overlay/zza; => zza => iget-object => Lcom/google/android/gms/ads/internal/overlay/AdLauncherIntentInfoParcel;->intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/ads/internal/overlay/zza; => zza => iget-object => Lcom/google/android/gms/ads/internal/overlay/AdLauncherIntentInfoParcel;->intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 46,
+    "feature_name": "Lcom/google/android/gms/ads/internal/overlay/AdLauncherIntentInfoParcel; => <init> => iput-object => Lcom/google/android/gms/ads/internal/overlay/AdLauncherIntentInfoParcel;->intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/ads/internal/overlay/AdLauncherIntentInfoParcel; => <init> => iput-object => Lcom/google/android/gms/ads/internal/overlay/AdLauncherIntentInfoParcel;->intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 47,
+    "feature_name": "VAX",
+    "clean_name": "VAX",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 48,
+    "feature_name": "android.intent.extra.REPLACING",
+    "clean_name": "android.intent.extra.REPLACING",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 49,
+    "feature_name": "com.google.android.c2dm.intent.UNREGISTER",
+    "clean_name": "com.google.android.c2dm.intent.UNREGISTER",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 50,
+    "feature_name": "android.intent.action.ACTION_EXTERNAL_APPLICATIONS_AVAILABLE",
+    "clean_name": "android.intent.action.ACTION_EXTERNAL_APPLICATIONS_AVAILABLE",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 51,
+    "feature_name": "com.baoyi.ts3.Baoyi_R_TS3",
+    "clean_name": "com.baoyi.ts3.Baoyi_R_TS3",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 52,
+    "feature_name": "android.intent.action.EDIT",
+    "clean_name": "android.intent.action.EDIT",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 53,
+    "feature_name": "android.provider.Telephony.SECRET_CODE",
+    "clean_name": "android.provider.Telephony.SECRET_CODE",
+    "category": "Other Constant / Log Artifact",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / DroidBox Logcat Artifact"
+  },
+  {
+    "index": 54,
+    "feature_name": "HARDWARE",
+    "clean_name": "HARDWARE",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 55,
+    "feature_name": "Text Executable",
+    "clean_name": "Text Executable",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 56,
+    "feature_name": "com.google.android.gms.measurement.UPLOAD",
+    "clean_name": "com.google.android.gms.measurement.UPLOAD",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 57,
+    "feature_name": "Java",
+    "clean_name": "Java",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 58,
+    "feature_name": "GIF",
+    "clean_name": "GIF",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 59,
+    "feature_name": "android.intent.action.CREATE_SHORTCUT",
+    "clean_name": "android.intent.action.CREATE_SHORTCUT",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 60,
+    "feature_name": "android.permission.MANAGE_ACCOUNTS",
+    "clean_name": "android.permission.MANAGE_ACCOUNTS",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 61,
+    "feature_name": "android.intent.action.SCREEN_ON",
+    "clean_name": "android.intent.action.SCREEN_ON",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 62,
+    "feature_name": "android.intent.extra.REFERRER",
+    "clean_name": "android.intent.extra.REFERRER",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 63,
+    "feature_name": "com.android.google.c2dm.intent.METRICA",
+    "clean_name": "com.android.google.c2dm.intent.METRICA",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 64,
+    "feature_name": "com.android.google.c2dm.intent.ANALYTICS",
+    "clean_name": "com.android.google.c2dm.intent.ANALYTICS",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 65,
+    "feature_name": "Lcom/google/android/gms/identity/intents/model/CountrySpecification; => <init> => iput-object => Lcom/google/android/gms/identity/intents/model/CountrySpecification;->zzBc Ljava/lang/String;",
+    "clean_name": "Lcom/google/android/gms/identity/intents/model/CountrySpecification; => <init> => iput-object => Lcom/google/android/gms/identity/intents/model/CountrySpecification;->zzBc Ljava/lang/String;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 66,
+    "feature_name": "Lcom/google/android/gms/identity/intents/UserAddressRequest$Builder; => addAllowedCountrySpecifications => iput-object => Lcom/google/android/gms/identity/intents/UserAddressRequest;->zzapl Ljava/util/List;",
+    "clean_name": "Lcom/google/android/gms/identity/intents/UserAddressRequest$Builder; => addAllowedCountrySpecifications => iput-object => Lcom/google/android/gms/identity/intents/UserAddressRequest;->zzapl Ljava/util/List;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 67,
+    "feature_name": "android.intent.action.SCREEN_OFF",
+    "clean_name": "android.intent.action.SCREEN_OFF",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 68,
+    "feature_name": "Lcom/google/android/gms/wallet/MaskedWallet; => <init> => iput-object => Lcom/google/android/gms/wallet/MaskedWallet;->zzaQu Lcom/google/android/gms/identity/intents/model/UserAddress;",
+    "clean_name": "Lcom/google/android/gms/wallet/MaskedWallet; => <init> => iput-object => Lcom/google/android/gms/wallet/MaskedWallet;->zzaQu Lcom/google/android/gms/identity/intents/model/UserAddress;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 69,
+    "feature_name": "Lcom/google/android/gms/wallet/MaskedWallet; => <init> => iput-object => Lcom/google/android/gms/wallet/MaskedWallet;->zzaQt Lcom/google/android/gms/identity/intents/model/UserAddress;",
+    "clean_name": "Lcom/google/android/gms/wallet/MaskedWallet; => <init> => iput-object => Lcom/google/android/gms/wallet/MaskedWallet;->zzaQt Lcom/google/android/gms/identity/intents/model/UserAddress;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 70,
+    "feature_name": "Lcom/google/android/gms/identity/intents/Address$zza; => <init> => sget-object => Lcom/google/android/gms/identity/intents/Address;->zzKh Lcom/google/android/gms/common/api/Api$zzc;",
+    "clean_name": "Lcom/google/android/gms/identity/intents/Address$zza; => <init> => sget-object => Lcom/google/android/gms/identity/intents/Address;->zzKh Lcom/google/android/gms/common/api/Api$zzc;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 71,
+    "feature_name": "Lcom/google/android/gms/gcm/GcmListenerService$1; => <init> => iput-object => Lcom/google/android/gms/gcm/GcmListenerService$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/gcm/GcmListenerService$1; => <init> => iput-object => Lcom/google/android/gms/gcm/GcmListenerService$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 72,
+    "feature_name": "android.intent.category.EMBED",
+    "clean_name": "android.intent.category.EMBED",
+    "category": "Intent Category",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <category> / DEX Strings"
+  },
+  {
+    "index": 73,
+    "feature_name": "emulator",
+    "clean_name": "emulator",
+    "category": "Structural / Statistical Metric",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest / Zipfile / DEX Structure Analysis"
+  },
+  {
+    "index": 74,
+    "feature_name": "com.google.android.location.intent.extra.geofence_list",
+    "clean_name": "com.google.android.location.intent.extra.geofence_list",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 75,
+    "feature_name": "android.intent.category.TEST",
+    "clean_name": "android.intent.category.TEST",
+    "category": "Intent Category",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <category> / DEX Strings"
+  },
+  {
+    "index": 76,
+    "feature_name": "fount",
+    "clean_name": "fount",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 77,
+    "feature_name": "android.intent.extra.update_application_component_name",
+    "clean_name": "android.intent.extra.update_application_component_name",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 78,
+    "feature_name": "Lcom/google/android/gms/identity/intents/model/UserAddress; => getPhoneNumber => iget-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->zzapx Ljava/lang/String;",
+    "clean_name": "Lcom/google/android/gms/identity/intents/model/UserAddress; => getPhoneNumber => iget-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->zzapx Ljava/lang/String;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 79,
+    "feature_name": "Lcom/google/android/gms/identity/intents/Address; => <clinit> => sget-object => Lcom/google/android/gms/identity/intents/Address;->zzKh Lcom/google/android/gms/common/api/Api$zzc;",
+    "clean_name": "Lcom/google/android/gms/identity/intents/Address; => <clinit> => sget-object => Lcom/google/android/gms/identity/intents/Address;->zzKh Lcom/google/android/gms/common/api/Api$zzc;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 80,
+    "feature_name": "Lcom/google/android/gms/identity/intents/model/UserAddress; => getLocality => iget-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->zzapu Ljava/lang/String;",
+    "clean_name": "Lcom/google/android/gms/identity/intents/model/UserAddress; => getLocality => iget-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->zzapu Ljava/lang/String;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 81,
+    "feature_name": "android.intent.category.SQUARE",
+    "clean_name": "android.intent.category.SQUARE",
+    "category": "Intent Category",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <category> / DEX Strings"
+  },
+  {
+    "index": 82,
+    "feature_name": "android.intent.action.DELETE",
+    "clean_name": "android.intent.action.DELETE",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 83,
+    "feature_name": "android.intent.category.OPENABLE",
+    "clean_name": "android.intent.category.OPENABLE",
+    "category": "Intent Category",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <category> / DEX Strings"
+  },
+  {
+    "index": 84,
+    "feature_name": "Lcom/amazon/inapp/purchasing/KiwiResponseHandler$ResponseHandlerRunnable; => <init> => iput-object => Lcom/amazon/inapp/purchasing/KiwiResponseHandler$ResponseHandlerRunnable;->_intent Landroid/content/Intent;",
+    "clean_name": "Lcom/amazon/inapp/purchasing/KiwiResponseHandler$ResponseHandlerRunnable; => <init> => iput-object => Lcom/amazon/inapp/purchasing/KiwiResponseHandler$ResponseHandlerRunnable;->_intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 85,
+    "feature_name": "FORTRAN",
+    "clean_name": "FORTRAN",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 86,
+    "feature_name": "num_activities",
+    "clean_name": "num_activities",
+    "category": "Structural / Statistical Metric",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest / Zipfile / DEX Structure Analysis"
+  },
+  {
+    "index": 87,
+    "feature_name": "android.intent.extra.ALLOW_MULTIPLE",
+    "clean_name": "android.intent.extra.ALLOW_MULTIPLE",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 88,
+    "feature_name": "Lcom/google/android/gms/ads/internal/overlay/AdLauncherIntentInfoParcel; => <init> => iput-object => Lcom/google/android/gms/ads/internal/overlay/AdLauncherIntentInfoParcel;->intentAction Ljava/lang/String;",
+    "clean_name": "Lcom/google/android/gms/ads/internal/overlay/AdLauncherIntentInfoParcel; => <init> => iput-object => Lcom/google/android/gms/ads/internal/overlay/AdLauncherIntentInfoParcel;->intentAction Ljava/lang/String;",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 89,
+    "feature_name": "org.chromium.intent.PEPPERPLUGIN",
+    "clean_name": "org.chromium.intent.PEPPERPLUGIN",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 90,
+    "feature_name": "android.intent.action.INSERT",
+    "clean_name": "android.intent.action.INSERT",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 91,
+    "feature_name": "android.intent.action.SEND_MULTIPLE",
+    "clean_name": "android.intent.action.SEND_MULTIPLE",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 92,
+    "feature_name": "PEM",
+    "clean_name": "PEM",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 93,
+    "feature_name": "COM",
+    "clean_name": "COM",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 94,
+    "feature_name": "com.baidu.intent.action.GALAXY",
+    "clean_name": "com.baidu.intent.action.GALAXY",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 95,
+    "feature_name": "More than one BroadcastReceiver that handles android.intent.action.MEDIA_BUTTON was found, returning null.",
+    "clean_name": "More than one BroadcastReceiver that handles android.intent.action.MEDIA_BUTTON was found, returning null.",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 96,
+    "feature_name": "APP",
+    "clean_name": "APP",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 97,
+    "feature_name": "Lcom/google/android/gms/ads/internal/purchase/zzc$1; => run => iget-object => Lcom/google/android/gms/ads/internal/purchase/zzc$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/ads/internal/purchase/zzc$1; => run => iget-object => Lcom/google/android/gms/ads/internal/purchase/zzc$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 98,
+    "feature_name": "Lcom/google/android/gms/gcm/GcmListenerService$1; => run => iget-object => Lcom/google/android/gms/gcm/GcmListenerService$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/gcm/GcmListenerService$1; => run => iget-object => Lcom/google/android/gms/gcm/GcmListenerService$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 99,
+    "feature_name": "android.intent.action.PACKAGE_ADDED",
+    "clean_name": "android.intent.action.PACKAGE_ADDED",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 100,
+    "feature_name": "Landroid/support/v4/content/LocalBroadcastManager$BroadcastRecord; => <init> => iput-object => Landroid/support/v4/content/LocalBroadcastManager$BroadcastRecord;->intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/v4/content/LocalBroadcastManager$BroadcastRecord; => <init> => iput-object => Landroid/support/v4/content/LocalBroadcastManager$BroadcastRecord;->intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 101,
+    "feature_name": "android.intent.extra.HTML_TEXT",
+    "clean_name": "android.intent.extra.HTML_TEXT",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 102,
+    "feature_name": "TelephonyManager:getSubscriberId",
+    "clean_name": "TelephonyManager:getSubscriberId",
+    "category": "API Call",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method References (Class:Method)"
+  },
+  {
+    "index": 103,
+    "feature_name": "Lcom/google/android/gms/ads/internal/purchase/zzc$1; => <init> => iput-object => Lcom/google/android/gms/ads/internal/purchase/zzc$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/ads/internal/purchase/zzc$1; => <init> => iput-object => Lcom/google/android/gms/ads/internal/purchase/zzc$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 104,
+    "feature_name": "Lcom/amazon/inapp/purchasing/KiwiPurchaseRequestCommandTask$1; => execute => iget-object => Lcom/amazon/inapp/purchasing/KiwiPurchaseRequestCommandTask$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/amazon/inapp/purchasing/KiwiPurchaseRequestCommandTask$1; => execute => iget-object => Lcom/amazon/inapp/purchasing/KiwiPurchaseRequestCommandTask$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 105,
+    "feature_name": "Lcom/google/android/gms/common/internal/zzi$1; => <init> => iput-object => Lcom/google/android/gms/common/internal/zzi$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/common/internal/zzi$1; => <init> => iput-object => Lcom/google/android/gms/common/internal/zzi$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 106,
+    "feature_name": "Lcom/google/android/gms/common/internal/zzi$3; => <init> => iput-object => Lcom/google/android/gms/common/internal/zzi$3;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/common/internal/zzi$3; => <init> => iput-object => Lcom/google/android/gms/common/internal/zzi$3;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 107,
+    "feature_name": "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+    "clean_name": "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 108,
+    "feature_name": "com.huawei.android.launcher.permission.CHANGE_BADGE",
+    "clean_name": "com.huawei.android.launcher.permission.CHANGE_BADGE",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 109,
+    "feature_name": "com.google.firebase.iid.FirebaseInstanceIdInternalReceiver",
+    "clean_name": "com.google.firebase.iid.FirebaseInstanceIdInternalReceiver",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 110,
+    "feature_name": "android.intent.action.USER_PRESENT",
+    "clean_name": "android.intent.action.USER_PRESENT",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 111,
+    "feature_name": "com.google.android.gms.iid.InstanceID",
+    "clean_name": "com.google.android.gms.iid.InstanceID",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 112,
+    "feature_name": "Lcom/google/android/gms/common/internal/zzi$2; => <init> => iput-object => Lcom/google/android/gms/common/internal/zzi$2;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/common/internal/zzi$2; => <init> => iput-object => Lcom/google/android/gms/common/internal/zzi$2;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 113,
+    "feature_name": "com.google.android.c2dm.permission.RECEIVE",
+    "clean_name": "com.google.android.c2dm.permission.RECEIVE",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 114,
+    "feature_name": "ContentResolver:insert",
+    "clean_name": "ContentResolver:insert",
+    "category": "API Call",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method References (Class:Method)"
+  },
+  {
+    "index": 115,
+    "feature_name": "GESTURE",
+    "clean_name": "GESTURE",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 116,
+    "feature_name": "SERVICE",
+    "clean_name": "SERVICE",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 117,
+    "feature_name": "android.intent.action.ussd.on",
+    "clean_name": "android.intent.action.ussd.on",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 118,
+    "feature_name": "com.google.android.gms.gcm.GcmReceiver",
+    "clean_name": "com.google.android.gms.gcm.GcmReceiver",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 119,
+    "feature_name": "com.google.android.location.intent.extra.triggering_location",
+    "clean_name": "com.google.android.location.intent.extra.triggering_location",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 120,
+    "feature_name": "com.android.vending.CHECK_LICENSE",
+    "clean_name": "com.android.vending.CHECK_LICENSE",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 121,
+    "feature_name": "android.intent.action.offers.REDOWNLOAD",
+    "clean_name": "android.intent.action.offers.REDOWNLOAD",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 122,
+    "feature_name": "com.intent.action.ALARM_ON",
+    "clean_name": "com.intent.action.ALARM_ON",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 123,
+    "feature_name": "android.permission.ACCESS_CHECKIN_PROPERTIES",
+    "clean_name": "android.permission.ACCESS_CHECKIN_PROPERTIES",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 124,
+    "feature_name": "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+    "clean_name": "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 125,
+    "feature_name": "android.permission.ACCESS_WAKE_LOCK",
+    "clean_name": "android.permission.ACCESS_WAKE_LOCK",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 126,
+    "feature_name": "android.intent.category.HOME",
+    "clean_name": "android.intent.category.HOME",
+    "category": "Intent Category",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <category> / DEX Strings"
+  },
+  {
+    "index": 127,
+    "feature_name": "ImageFileExtensionMismatch",
+    "clean_name": "ImageFileExtensionMismatch",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 128,
+    "feature_name": "com.google.android.gms.analytics.CampaignTrackingReceiver",
+    "clean_name": "com.google.android.gms.analytics.CampaignTrackingReceiver",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 129,
+    "feature_name": "com.google.android.gms.analytics.AnalyticsReceiver",
+    "clean_name": "com.google.android.gms.analytics.AnalyticsReceiver",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 130,
+    "feature_name": "Lcom/google/android/gms/ads/internal/overlay/zza; => zza => iget-object => Lcom/google/android/gms/ads/internal/overlay/zzc;->intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/ads/internal/overlay/zza; => zza => iget-object => Lcom/google/android/gms/ads/internal/overlay/zzc;->intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 131,
+    "feature_name": "Lcom/google/android/gms/identity/intents/model/UserAddress; => <init> => iput-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->zzaML Ljava/lang/String;",
+    "clean_name": "Lcom/google/android/gms/identity/intents/model/UserAddress; => <init> => iput-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->zzaML Ljava/lang/String;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 132,
+    "feature_name": "Lcom/google/android/gms/identity/intents/model/zzb; => zza => iget-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->zzaML Ljava/lang/String;",
+    "clean_name": "Lcom/google/android/gms/identity/intents/model/zzb; => zza => iget-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->zzaML Ljava/lang/String;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 133,
+    "feature_name": "Lcom/google/android/gms/identity/intents/model/UserAddress; => getLocality => iget-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->zzaMJ Ljava/lang/String;",
+    "clean_name": "Lcom/google/android/gms/identity/intents/model/UserAddress; => getLocality => iget-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->zzaMJ Ljava/lang/String;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 134,
+    "feature_name": "android.permission.DOWNLOAD_WITHOUT_NOTIFICATION",
+    "clean_name": "android.permission.DOWNLOAD_WITHOUT_NOTIFICATION",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 135,
+    "feature_name": "Composite",
+    "clean_name": "Composite",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 136,
+    "feature_name": "android.intent.action.add_open_app",
+    "clean_name": "android.intent.action.add_open_app",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 137,
+    "feature_name": "android.intent.action.stop_downloading_app",
+    "clean_name": "android.intent.action.stop_downloading_app",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 138,
+    "feature_name": "android.permission.KILL_BACKGROUND_PROCESSES",
+    "clean_name": "android.permission.KILL_BACKGROUND_PROCESSES",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 139,
+    "feature_name": "android.media.intent.category.LIVE_AUDIO",
+    "clean_name": "android.media.intent.category.LIVE_AUDIO",
+    "category": "Intent Category",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <category> / DEX Strings"
+  },
+  {
+    "index": 140,
+    "feature_name": "android.media.intent.category.LIVE_VIDEO",
+    "clean_name": "android.media.intent.category.LIVE_VIDEO",
+    "category": "Intent Category",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <category> / DEX Strings"
+  },
+  {
+    "index": 141,
+    "feature_name": "dynamic_code",
+    "clean_name": "dynamic_code",
+    "category": "Structural / Statistical Metric",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest / Zipfile / DEX Structure Analysis"
+  },
+  {
+    "index": 142,
+    "feature_name": "Lcom/google/android/gms/identity/intents/model/UserAddress; => getSortingCode => iget-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->afS Ljava/lang/String;",
+    "clean_name": "Lcom/google/android/gms/identity/intents/model/UserAddress; => getSortingCode => iget-object => Lcom/google/android/gms/identity/intents/model/UserAddress;->afS Ljava/lang/String;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 143,
+    "feature_name": "RENDERSCRIPT",
+    "clean_name": "RENDERSCRIPT",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 144,
+    "feature_name": "com.baoyi.cp3.Baoyi_R_CP3",
+    "clean_name": "com.baoyi.cp3.Baoyi_R_CP3",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 145,
+    "feature_name": "android.permission.MOUNT_UNMOUNT_FILESYSTEMS",
+    "clean_name": "android.permission.MOUNT_UNMOUNT_FILESYSTEMS",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 146,
+    "feature_name": "RIFF",
+    "clean_name": "RIFF",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 147,
+    "feature_name": "Lcom/google/android/gms/common/internal/zzi$1; => zztD => iget-object => Lcom/google/android/gms/common/internal/zzi$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/common/internal/zzi$1; => zztD => iget-object => Lcom/google/android/gms/common/internal/zzi$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 148,
+    "feature_name": "Lcom/google/android/gms/common/internal/zzi$2; => zztD => iget-object => Lcom/google/android/gms/common/internal/zzi$2;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/common/internal/zzi$2; => zztD => iget-object => Lcom/google/android/gms/common/internal/zzi$2;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 149,
+    "feature_name": "Lcom/google/android/gms/common/internal/zzi$3; => zztD => iget-object => Lcom/google/android/gms/common/internal/zzi$3;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/android/gms/common/internal/zzi$3; => zztD => iget-object => Lcom/google/android/gms/common/internal/zzi$3;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 150,
+    "feature_name": "LLVM",
+    "clean_name": "LLVM",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 151,
+    "feature_name": "android.intent.action.SIG_STR",
+    "clean_name": "android.intent.action.SIG_STR",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 152,
+    "feature_name": "android.media.intent.extra.SESSION_ID",
+    "clean_name": "android.media.intent.extra.SESSION_ID",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 153,
+    "feature_name": "android.media.intent.category.REMOTE_PLAYBACK",
+    "clean_name": "android.media.intent.category.REMOTE_PLAYBACK",
+    "category": "Intent Category",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <category> / DEX Strings"
+  },
+  {
+    "index": 154,
+    "feature_name": "android.media.intent.extra.ITEM_STATUS",
+    "clean_name": "android.media.intent.extra.ITEM_STATUS",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 155,
+    "feature_name": "android.media.intent.extra.ITEM_ID",
+    "clean_name": "android.media.intent.extra.ITEM_ID",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 156,
+    "feature_name": "android.media.intent.extra.SESSION_STATUS",
+    "clean_name": "android.media.intent.extra.SESSION_STATUS",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 157,
+    "feature_name": "android.media.intent.extra.ERROR_CODE",
+    "clean_name": "android.media.intent.extra.ERROR_CODE",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 158,
+    "feature_name": "android.media.intent.action.END_SESSION",
+    "clean_name": "android.media.intent.action.END_SESSION",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 159,
+    "feature_name": "android.media.intent.action.GET_SESSION_STATUS",
+    "clean_name": "android.media.intent.action.GET_SESSION_STATUS",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 160,
+    "feature_name": "android.media.intent.extra.SESSION_STATUS_UPDATE_RECEIVER",
+    "clean_name": "android.media.intent.extra.SESSION_STATUS_UPDATE_RECEIVER",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 161,
+    "feature_name": "android.intent.extra.sizeLimit",
+    "clean_name": "android.intent.extra.sizeLimit",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 162,
+    "feature_name": "android.media.intent.action.REMOVE",
+    "clean_name": "android.media.intent.action.REMOVE",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 163,
+    "feature_name": "android.media.intent.action.PLAY",
+    "clean_name": "android.media.intent.action.PLAY",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 164,
+    "feature_name": "android.intent.extra.title",
+    "clean_name": "android.intent.extra.title",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 165,
+    "feature_name": "android.media.intent.action.GET_STATUS",
+    "clean_name": "android.media.intent.action.GET_STATUS",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 166,
+    "feature_name": "android.media.intent.action.ENQUEUE",
+    "clean_name": "android.media.intent.action.ENQUEUE",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 167,
+    "feature_name": "com.google.android.gms.appinvite.ACTION_PREVIEW",
+    "clean_name": "com.google.android.gms.appinvite.ACTION_PREVIEW",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 168,
+    "feature_name": "android.intent.extra.videoQuality",
+    "clean_name": "android.intent.extra.videoQuality",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 169,
+    "feature_name": "android.media.intent.action.PAUSE",
+    "clean_name": "android.media.intent.action.PAUSE",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 170,
+    "feature_name": "android.media.intent.extra.ITEM_METADATA",
+    "clean_name": "android.media.intent.extra.ITEM_METADATA",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 171,
+    "feature_name": "android.media.intent.extra.ITEM_POSITION",
+    "clean_name": "android.media.intent.extra.ITEM_POSITION",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 172,
+    "feature_name": "android.media.intent.extra.ITEM_STATUS_UPDATE_RECEIVER",
+    "clean_name": "android.media.intent.extra.ITEM_STATUS_UPDATE_RECEIVER",
+    "category": "Intent Extra",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Strings / Intent APIs"
+  },
+  {
+    "index": 173,
+    "feature_name": "android.media.intent.action.START_SESSION",
+    "clean_name": "android.media.intent.action.START_SESSION",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 174,
+    "feature_name": "android.intent.action.PACKAGE_INSTALL",
+    "clean_name": "android.intent.action.PACKAGE_INSTALL",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  },
+  {
+    "index": 175,
+    "feature_name": "Landroid/support/v7/media/MediaRouteProviderService$1; => onError => iget-object => Landroid/support/v7/media/MediaRouteProviderService$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/v7/media/MediaRouteProviderService$1; => onError => iget-object => Landroid/support/v7/media/MediaRouteProviderService$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 176,
+    "feature_name": "Landroid/support/v7/media/MediaRouteProviderService$1; => onResult => iget-object => Landroid/support/v7/media/MediaRouteProviderService$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/v7/media/MediaRouteProviderService$1; => onResult => iget-object => Landroid/support/v7/media/MediaRouteProviderService$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 177,
+    "feature_name": "Landroid/support/v7/media/MediaRouteProviderService$1; => <init> => iput-object => Landroid/support/v7/media/MediaRouteProviderService$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/v7/media/MediaRouteProviderService$1; => <init> => iput-object => Landroid/support/v7/media/MediaRouteProviderService$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 178,
+    "feature_name": "DRM",
+    "clean_name": "DRM",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 179,
+    "feature_name": "Lcom/google/firebase/iid/zzb$2; => run => iget-object => Lcom/google/firebase/iid/zzb$2;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/firebase/iid/zzb$2; => run => iget-object => Lcom/google/firebase/iid/zzb$2;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 180,
+    "feature_name": "com.appsflyer.MultipleInstallBroadcastReceiver",
+    "clean_name": "com.appsflyer.MultipleInstallBroadcastReceiver",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 181,
+    "feature_name": "Lcom/google/firebase/iid/zzb$2; => <init> => iput-object => Lcom/google/firebase/iid/zzb$2;->val$intent Landroid/content/Intent;",
+    "clean_name": "Lcom/google/firebase/iid/zzb$2; => <init> => iput-object => Lcom/google/firebase/iid/zzb$2;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 182,
+    "feature_name": "Landroid/support/v7/media/RemotePlaybackClient$1; => <init> => iput-object => Landroid/support/v7/media/RemotePlaybackClient$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/v7/media/RemotePlaybackClient$1; => <init> => iput-object => Landroid/support/v7/media/RemotePlaybackClient$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 183,
+    "feature_name": "Landroid/support/v7/media/RemotePlaybackClient$1; => onResult => iget-object => Landroid/support/v7/media/RemotePlaybackClient$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/v7/media/RemotePlaybackClient$1; => onResult => iget-object => Landroid/support/v7/media/RemotePlaybackClient$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 184,
+    "feature_name": "Landroid/support/v7/media/RemotePlaybackClient$2; => <init> => iput-object => Landroid/support/v7/media/RemotePlaybackClient$2;->val$intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/v7/media/RemotePlaybackClient$2; => <init> => iput-object => Landroid/support/v7/media/RemotePlaybackClient$2;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 185,
+    "feature_name": "Landroid/support/v7/media/RemotePlaybackClient$2; => onError => iget-object => Landroid/support/v7/media/RemotePlaybackClient$2;->val$intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/v7/media/RemotePlaybackClient$2; => onError => iget-object => Landroid/support/v7/media/RemotePlaybackClient$2;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 186,
+    "feature_name": "Landroid/support/v7/media/RemotePlaybackClient$2; => onResult => iget-object => Landroid/support/v7/media/RemotePlaybackClient$2;->val$intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/v7/media/RemotePlaybackClient$2; => onResult => iget-object => Landroid/support/v7/media/RemotePlaybackClient$2;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 187,
+    "feature_name": "Landroid/support/v7/media/RemotePlaybackClient$1; => onError => iget-object => Landroid/support/v7/media/RemotePlaybackClient$1;->val$intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/v7/media/RemotePlaybackClient$1; => onError => iget-object => Landroid/support/v7/media/RemotePlaybackClient$1;->val$intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 188,
+    "feature_name": "com.google.firebase.INSTANCE_ID_EVENT",
+    "clean_name": "com.google.firebase.INSTANCE_ID_EVENT",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 189,
+    "feature_name": "com.google.android.gms.measurement.AppMeasurementInstallReferrerReceiver",
+    "clean_name": "com.google.android.gms.measurement.AppMeasurementInstallReferrerReceiver",
+    "category": "Component / SDK Receiver",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <receiver>, <service>, <activity>"
+  },
+  {
+    "index": 190,
+    "feature_name": "Landroid/support/customtabs/CustomTabsIntent; => <init> => iput-object => Landroid/support/customtabs/CustomTabsIntent;->intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/customtabs/CustomTabsIntent; => <init> => iput-object => Landroid/support/customtabs/CustomTabsIntent;->intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 191,
+    "feature_name": "android.permission.CALL_PHONE",
+    "clean_name": "android.permission.CALL_PHONE",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 192,
+    "feature_name": "Landroid/support/customtabs/CustomTabsIntent; => launchUrl => iget-object => Landroid/support/customtabs/CustomTabsIntent;->intent Landroid/content/Intent;",
+    "clean_name": "Landroid/support/customtabs/CustomTabsIntent; => launchUrl => iget-object => Landroid/support/customtabs/CustomTabsIntent;->intent Landroid/content/Intent;",
+    "category": "Bytecode Signature",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "DEX Method Instruction Opcode + Target Field"
+  },
+  {
+    "index": 193,
+    "feature_name": "Minix",
+    "clean_name": "Minix",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 194,
+    "feature_name": "CONTENT",
+    "clean_name": "CONTENT",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 195,
+    "feature_name": "android.permission.VIBRATE",
+    "clean_name": "android.permission.VIBRATE",
+    "category": "Permission",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "AndroidManifest.xml <uses-permission>"
+  },
+  {
+    "index": 196,
+    "feature_name": "android.intent.category.LEANBACK_LAUNCHER",
+    "clean_name": "android.intent.category.LEANBACK_LAUNCHER",
+    "category": "Intent Category",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <category> / DEX Strings"
+  },
+  {
+    "index": 197,
+    "feature_name": "num_libraries",
+    "clean_name": "num_libraries",
+    "category": "Structural / Statistical Metric",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Manifest / Zipfile / DEX Structure Analysis"
+  },
+  {
+    "index": 198,
+    "feature_name": "Keep",
+    "clean_name": "Keep",
+    "category": "File Type / Magic String",
+    "type": "numerical",
+    "default": 0.0,
+    "extract_source": "Zipfile member inspection / Magic bytes"
+  },
+  {
+    "index": 199,
+    "feature_name": "android.intent.action.GTALK_DISCONNECTED",
+    "clean_name": "android.intent.action.GTALK_DISCONNECTED",
+    "category": "Intent Action",
+    "type": "binary",
+    "default": 0.0,
+    "extract_source": "Manifest <intent-filter> <action> / DEX Strings"
+  }
+]

@@ -260,24 +260,37 @@ class APKExplainer:
             
         # Positive impact pushes towards MALICIOUS (1)
         # Negative impact pushes towards BENIGN (0)
-        risk_factors = sorted([f for f in feature_impacts if f["shap_impact"] > 0], key=lambda x: x["shap_impact"], reverse=True)[:top_k]
+        # Crucial fix: Only features actually PRESENT (value > 0) in the APK can be reported
+        # as active capability risk factors. Zero-valued missing features must NOT be described
+        # as app capabilities that increased risk.
+        active_risks = [f for f in feature_impacts if f["shap_impact"] > 0 and f["value"] > 0.0]
+        missing_risks = [f for f in feature_impacts if f["shap_impact"] > 0 and f["value"] == 0.0]
+        
+        risk_factors = sorted(active_risks, key=lambda x: x["shap_impact"], reverse=True)[:top_k]
+        top_missing_artifacts = sorted(missing_risks, key=lambda x: x["shap_impact"], reverse=True)[:top_k]
         benign_factors = sorted([f for f in feature_impacts if f["shap_impact"] < 0], key=lambda x: x["shap_impact"])[:top_k]
         
-        # Build user-friendly factors
+        # Build user-friendly factors for active declared capabilities
         user_friendly_factors = []
         for rf in risk_factors:
             user_friendly_factors.append(self.translate_feature(rf["feature"], rf["shap_impact"]))
 
-        # Build neutral narrative explanation
+        # Build honest narrative explanation
         if risk_factors:
             top_risks = [f"{r['feature']} (+{r['shap_impact']:.3f})" for r in risk_factors[:3]]
-            narrative = f"Key static features evaluated during risk calculation include: {', '.join(top_risks)}."
+            narrative = f"Active static capabilities contributing to risk assessment include: {', '.join(top_risks)}."
+        elif top_missing_artifacts:
+            narrative = (
+                "No active malicious permissions or high-risk bytecode payloads were detected. "
+                "The statistical risk score was influenced by missing training dataset artifacts rather than detected threats."
+            )
         else:
             narrative = "No suspicious static features were flagged during analysis."
             
         return {
             "user_friendly_factors": user_friendly_factors,
             "top_risk_factors": risk_factors,
+            "top_missing_artifacts": top_missing_artifacts,
             "top_benign_factors": benign_factors,
             "narrative_explanation": narrative
         }

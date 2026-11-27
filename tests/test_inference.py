@@ -1,10 +1,11 @@
 """
-Unit tests for production inference API and SHAP explanations.
+Unit tests for production inference API, feature contract, and SHAP explanations.
 """
 
 import os
 import pytest
 from src.inference.predict import analyze_features
+
 
 def test_analyze_features_structure():
     """Verify that analyze_features returns all required production fields."""
@@ -22,7 +23,9 @@ def test_analyze_features_structure():
     result = analyze_features(sample_apk_features)
     
     assert "prediction" in result
-    assert result["prediction"] in ["MALICIOUS", "BENIGN"]
+    assert result["prediction"] in ["MALICIOUS", "BENIGN", "NEEDS_CAUTION"]
+    assert "raw_prediction" in result
+    assert result["raw_prediction"] in ["MALICIOUS", "BENIGN"]
     assert "risk_score" in result
     assert 0.0 <= result["risk_score"] <= 1.0
     assert "risk_score_percentage" in result
@@ -33,3 +36,6 @@ def test_analyze_features_structure():
     assert "explanation" in result
     assert isinstance(result["explanation"], str)
     assert "features_used" in result
+    assert "contract_audit" in result
+    assert "feature_coverage_percentage" in result
+    assert "is_inconclusive" in result

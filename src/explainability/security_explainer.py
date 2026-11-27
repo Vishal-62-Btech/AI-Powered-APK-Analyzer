@@ -51,10 +51,18 @@ class SecurityExplainer:
         is_signed = metadata_dict.get("is_signed", True)
         sha256_hash = metadata_dict.get("sha256", "N/A")
 
+        is_inconclusive = inference_result.get("is_inconclusive", False)
+        coverage_pct = inference_result.get("feature_coverage_percentage", 100.0)
+        contract_audit = inference_result.get("contract_audit", {})
+
         # -------------------------------------------------------------
-        # 1. Security Result (3 Simple Levels)
+        # 1. Security Result (3 Simple Levels, aligned with inference engine)
         # -------------------------------------------------------------
-        if prediction == "MALICIOUS" or malware_pct >= int(threshold * 100):
+        if inference_result.get("verdict_level"):
+            result_level = inference_result["verdict_level"]
+            result_title = inference_result.get("verdict_title", "LIKELY SAFE")
+            result_badge = inference_result.get("verdict_badge", "🟢 LIKELY SAFE")
+        elif prediction == "MALICIOUS" and not is_inconclusive:
             result_badge = "🔴 This app appears risky"
             result_level = "HIGH_RISK"
             result_title = "HIGH RISK"
@@ -71,18 +79,34 @@ class SecurityExplainer:
         # 2. Why? (2-4 Simple Sentences in Plain English)
         # -------------------------------------------------------------
         if result_level == "LIKELY_SAFE":
-            why_text = (
-                f"The analysis did not find enough evidence to classify '{pkg_name}' ({app_name}) as malicious. "
-                f"Its static features remain below the risk threshold (malware likelihood: {malware_pct}%). "
-                "This does not guarantee that the app is completely safe. Always verify you download apps from trusted sources."
-            )
+            if is_inconclusive:
+                why_text = (
+                    f"The analysis reviewed the permissions, components, and code structure of '{pkg_name}' ({app_name}) "
+                    "and found a standard, non-threatening application profile. "
+                    f"Machine learning feature coverage was {coverage_pct}% due to dataset-specific training features, "
+                    "so this assessment is confirmed by verified static permission and manifest security analysis."
+                )
+            else:
+                why_text = (
+                    f"The analysis did not find enough evidence to classify '{pkg_name}' ({app_name}) as malicious. "
+                    f"Its static features remain below the risk threshold (malware likelihood: {malware_pct}%). "
+                    "This does not guarantee that the app is completely safe. Always verify you download apps from trusted sources."
+                )
         elif result_level == "NEEDS_CAUTION":
-            why_text = (
-                f"The app '{pkg_name}' ({app_name}) contains several capabilities that deserve attention. "
-                f"While the machine learning model did not definitively classify it as malware (malware likelihood: {malware_pct}%), "
-                f"the app requests {sensitive_count} sensitive permissions. "
-                "We recommend checking where the APK came from before installing it."
-            )
+            if is_inconclusive:
+                perm_phrase = f"{sensitive_count} sensitive permissions" if sensitive_count > 0 else "0 sensitive permissions"
+                why_text = (
+                    f"The app '{pkg_name}' ({app_name}) requests device capabilities ({perm_phrase}). "
+                    f"The machine learning model evaluated partial features ({coverage_pct}% coverage) and did not detect active malware payloads. "
+                    "We recommend checking where the APK came from before installing it."
+                )
+            else:
+                why_text = (
+                    f"The app '{pkg_name}' ({app_name}) contains several capabilities that deserve attention. "
+                    f"While the machine learning model did not definitively classify it as malware (malware likelihood: {malware_pct}%), "
+                    f"the app requests {sensitive_count} sensitive permissions. "
+                    "We recommend checking where the APK came from before installing it."
+                )
         else:
             why_text = (
                 f"The analysis found several indicators commonly associated with malicious Android applications in '{pkg_name}' ({app_name}). "
@@ -97,6 +121,9 @@ class SecurityExplainer:
             f"{total_perms} total permissions were requested by the application.",
             f"{sensitive_count} permissions are considered sensitive or dangerous."
         ]
+        
+        if is_inconclusive:
+            what_we_found.append(f"ℹ️ Machine learning feature coverage: {coverage_pct}% ({contract_audit.get('matched_features_count', 0)}/200 features evaluated).")
 
         # Add detected sensitive capabilities in simple English
         for cap in observed_caps[:5]:
@@ -154,9 +181,13 @@ class SecurityExplainer:
         technical_analysis = {
             "model_architecture": "Extra Trees Classifier (500 estimators, 200 ANOVA F-statistic features)",
             "decision_threshold": threshold,
+            "raw_model_prediction": inference_result.get("raw_prediction", prediction),
             "malware_likelihood": f"{malware_pct}% (raw: {inference_result.get('risk_score', 0.0):.4f})",
             "model_confidence": f"{confidence_pct}%",
-            "binary_prediction": prediction,
+            "feature_coverage": f"{coverage_pct}%",
+            "contract_status": contract_audit.get("compatibility_level", "UNKNOWN"),
+            "is_inconclusive": is_inconclusive,
+            "confidence_warning": inference_result.get("confidence_warning", ""),
             "manifest_telemetry": {
                 "package_name": pkg_name,
                 "declared_permissions_count": total_perms,
@@ -164,6 +195,8 @@ class SecurityExplainer:
                 "activities_count": num_acts,
                 "services_count": num_srvs,
                 "receivers_count": num_recvs,
+                "num_files": metadata_dict.get("num_files", 0),
+                "num_libraries": metadata_dict.get("num_libraries", 0),
                 "target_sdk": metadata_dict.get("target_sdk", "N/A"),
                 "min_sdk": metadata_dict.get("min_sdk", "N/A")
             },

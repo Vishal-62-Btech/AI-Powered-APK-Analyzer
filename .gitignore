@@ -1,0 +1,33 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Local database
+*.db
+*.sqlite
+*.sqlite3
+
+# APK test files
+test_apks/
+*.apk
+
+# Temporary files
+*.log
+*.tmp
+
+# IDE
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
